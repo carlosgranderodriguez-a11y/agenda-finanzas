@@ -138,3 +138,10 @@ Si una cita está en dos calendarios (la creas en uno e invitas al otro), al mov
 ## Reuniones: no se cobran (v97)
 En «Nuevo evento», arriba: «Sesión / trabajo» o «🤝 Reunión · no se cobra». Si es reunión, se oculta el apartado de pago y el título empieza por «Reunión ·». Cualquier cita cuyo título lleve «reunión», «llamada», «videollamada» o «meeting» no cuenta como sesión: no gasta bono, no suma a lo que debe el cliente y no sale como «sin pagar». En su ficha pone «Reunión: no cuenta como sesión ni se cobra».
 (sw.js se había quedado vacío en v96; restaurado.)
+
+## Cola de encargos (facturas sin abrir la app)
+Hoja **Cola** del Google Sheet: `id | creado | accion | datos | estado | resultado | procesado`. Un disparador de Apps Script (`procesarCola`, cada minuto) ejecuta las filas con estado `pendiente` y escribe `hecho` o `error` con el resultado.
+- `crearFactura` con datos `{"ingId":"<id del cobro>"}`: hace lo mismo que el botón «Crear factura» (PDF en Drive, número, cobro marcado como facturado). Opcionales: `fecha`, `incluido`, `iva`, `irpf`, `pago`, `ver_sesiones`, `nombre`, `lineas:[{concepto, importe, cant}]`.
+- `refrescar`: la app vuelve a leer la hoja (para cambios hechos directamente en ella).
+
+Instalación (una vez): pega `apps-script/Code.gs` en Apps Script, guarda y ejecuta `instalarCola` (acepta los permisos). No hace falta volver a desplegar la aplicación web.

@@ -595,3 +595,144 @@ function enviarGestor_(d) {
 function autorizar() {
   folder_([]); MailApp.getRemainingDailyQuota(); Logger.log('Permisos OK');
 }
+
+/* ============ COLA DE ENCARGOS (para Claude, sin abrir la app) ============ */
+// Claude apunta un encargo en la hoja «Cola» y un disparador lo ejecuta cada minuto.
+// Fila: id | creado | accion | datos (JSON) | estado (pendiente → hecho / error) | resultado | procesado
+// Acciones:
+//   crearFactura  datos: { ingId, fecha?, incluido?, iva?, irpf?, pago?, ver_sesiones?, nombre?, lineas?:[{concepto, importe, cant}] }
+//                 Sin opciones hace lo mismo que el botón «Crear factura» de la app con ese cobro.
+//   refrescar     sin datos: la app vuelve a leer la hoja (para cambios hechos a mano o por Claude en la hoja)
+var COLA_HEAD = ['id', 'creado', 'accion', 'datos', 'estado', 'resultado', 'procesado'];
+var MESES_ = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+function colaSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName('Cola');
+  if (!sh) {
+    sh = ss.insertSheet('Cola');
+    sh.getRange(1, 1, 1, COLA_HEAD.length).setValues([COLA_HEAD]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+    sh.getRange(2, 1, Math.max(sh.getMaxRows() - 1, 1), COLA_HEAD.length).setNumberFormat('@');
+  }
+  return sh;
+}
+
+// Ejecútalo UNA vez desde el editor: crea la hoja «Cola» y el disparador que la revisa cada minuto
+function instalarCola() {
+  colaSheet_();
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'procesarCola') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('procesarCola').timeBased().everyMinutes(1).create();
+  folder_([]);
+  Logger.log('Cola instalada: se revisa cada minuto');
+}
+
+function procesarCola() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Cola');
+  if (!sh || sh.getLastRow() < 2) return;
+  var n = sh.getLastRow() - 1, est = sh.getRange(2, 5, n, 1).getDisplayValues(), hay = false;
+  for (var i = 0; i < n; i++) if (String(est[i][0]).trim().toLowerCase() === 'pendiente') { hay = true; break; }
+  if (!hay) return;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;   // otra ejecución ya está con la cola
+  var hecho = false;
+  try {
+    var vals = sh.getRange(2, 1, n, COLA_HEAD.length).getDisplayValues();
+    for (var r = 0; r < vals.length; r++) {
+      if (String(vals[r][4]).trim().toLowerCase() !== 'pendiente') continue;
+      var fila = r + 2, estado = 'hecho', res;
+      sh.getRange(fila, 5).setValue('procesando'); SpreadsheetApp.flush();
+      try {
+        var datos = {}; if (String(vals[r][3]).trim()) datos = JSON.parse(vals[r][3]);
+        res = colaAccion_(String(vals[r][2]).trim(), datos);
+      } catch (e) { estado = 'error'; res = { error: String(e.message || e) }; }
+      sh.getRange(fila, 5, 1, 3).setNumberFormat('@').setValues([[estado, JSON.stringify(res), Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss')]]);
+      SpreadsheetApp.flush(); hecho = true;
+    }
+  } finally {
+    lock.releaseLock();
+    if (hecho) { try { var cc = CacheService.getScriptCache(); cc.remove('widget'); cc.put('fv', String(Date.now()), 21600); } catch (e) {} }
+  }
+}
+
+function colaAccion_(accion, q) {
+  if (accion === 'refrescar') return { ok: true };
+  if (accion === 'crearFactura') return facturaDesdeIngreso_(q);
+  throw new Error('Acción desconocida: ' + accion);
+}
+
+function lineasIng_(i) {
+  var L = []; try { L = JSON.parse(i.lineas || '[]'); } catch (e) {}
+  if (!L || !L.length) L = [{ tipo: '', importe: num_(i.importe), detalle: '' }];
+  return L;
+}
+function cantLinea_(l) {
+  if (num_(l.cant) > 0) return Math.round(num_(l.cant));
+  if (num_(l.bono) > 0) { var n = num_(l.bono) - num_(l.previas); return n > 0 ? n : num_(l.bono); }
+  var m = /(\d+)\s*sesi/i.exec(l.detalle || ''); return m ? +m[1] : 0;
+}
+function conceptoSinSesiones_(t) {
+  var r = String(t || '').replace(/^\s*\d+\s+sesi\w*\s*[×x]\s*[\d.,]+\s*€\s*(·\s*)?/i, '').trim();
+  if (!r || MESES_.indexOf(r.toLowerCase()) >= 0) r = 'Servicios de entrenamiento' + (r ? ' · ' + r : '');
+  return r;
+}
+function r2_(n) { return Math.round(n * 100) / 100; }
+
+// Monta la factura de un cobro igual que la pantalla «Crear factura» de la app y la genera (PDF + número)
+function facturaDatos_(q, i, c, cfg, ingresos) {
+  var emp = c.tipo_fiscal === 'empresa';
+  var meta = {}; try { meta = (JSON.parse(cfg.clientes_meta || '{}') || {})[c.id] || {}; } catch (e) {}
+  var has = function (v) { return v !== undefined && v !== null && v !== ''; };
+  var iva = has(q.iva) ? num_(q.iva) : has(c.iva) ? num_(c.iva) : num_(has(cfg.iva_defecto) ? cfg.iva_defecto : 21);
+  var irpf = has(q.irpf) ? num_(q.irpf) : emp ? num_(has(c.irpf) ? c.irpf : has(cfg.irpf_empresas) ? cfg.irpf_empresas : 15) : 0;
+  var incluido = has(q.incluido) ? !!q.incluido : !emp;   // particular: el cobro guarda lo que paga (IVA incluido)
+  var verSes = has(q.ver_sesiones) ? !!q.ver_sesiones : meta.sespdf === 'si';
+  var src = (q.lineas && q.lineas.length) ? q.lineas : lineasIng_(i).map(function (l) {
+    return { concepto: [l.detalle || l.tipo, i.concepto].filter(Boolean).join(' · ') || 'Servicios de entrenamiento', importe: l.importe, cant: cantLinea_(l) };
+  });
+  src = src.filter(function (l) { return num_(l.importe); });
+  if (!src.length) throw new Error('El cobro no tiene importe');
+  var k = incluido ? 1 + iva / 100 - irpf / 100 : 1;
+  var lineas = src.map(function (l) { return { concepto: verSes ? conceptoSinSesiones_(l.concepto) : String(l.concepto || ''), base: r2_(num_(l.importe) / k), cant: Math.round(num_(l.cant)) || 0 }; });
+  var base = r2_(lineas.reduce(function (s, l) { return s + l.base; }, 0)), vr = Math.round(base * irpf) / 100, vi = Math.round(base * iva) / 100;
+  if (incluido) { var T = r2_(src.reduce(function (s, l) { return s + num_(l.importe); }, 0)); vi = r2_(T - base + vr); }   // cuadra al céntimo con lo cobrado
+  var metodo = q.pago;
+  if (!metodo) {
+    var ult = ingresos.filter(function (x) { return x.cliente_id === c.id && x.metodo; }).sort(function (a, b) { return String(b.fecha_cobro || b.fecha || '').localeCompare(String(a.fecha_cobro || a.fecha || '')); })[0];
+    metodo = ult && ['transferencia', 'bizum', 'efectivo'].indexOf(ult.metodo) >= 0 ? ult.metodo : 'transferencia';
+  }
+  var iban = metodo === 'transferencia' ? String(cfg.emisor_iban || '').replace(/\s+/g, ' ').trim() : '';
+  if (metodo === 'transferencia' && !iban) throw new Error('Falta tu IBAN en Ajustes → Datos de facturación (o indica otra forma de pago)');
+  return {
+    ingId: i.id, fecha: q.fecha || Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd'),
+    cliente: { nombre: String(q.nombre || meta.nfiscal || c.nombre || '').trim(), nif: String(c.nif || '').trim(), direccion: String(c.direccion || '').trim(), email: String(c.email || '').trim() },
+    lineas: lineas.filter(function (l) { return l.base !== 0; }), ver_sesiones: verSes, pago: { metodo: metodo, iban: iban }, iva: iva, irpf: irpf,
+    totales: { base: base, iva: vi, irpf: vr, total: r2_(base + vi - vr) }
+  };
+}
+
+function facturaDesdeIngreso_(q) {
+  if (!q || !q.ingId) throw new Error('Falta ingId (el cobro que hay que facturar)');
+  var ingresos = readRows_('Ingresos'), i = null;
+  for (var a = 0; a < ingresos.length; a++) if (ingresos[a].id === q.ingId) { i = ingresos[a]; break; }
+  if (!i) throw new Error('No encuentro el cobro ' + q.ingId);
+  if (i.num_factura || i.factura_url) throw new Error('Ese cobro ya tiene la factura ' + i.num_factura);
+  var c = null, cls = readRows_('Clientes');
+  for (var b = 0; b < cls.length; b++) if (cls[b].id === i.cliente_id) { c = cls[b]; break; }
+  if (!c) throw new Error('El cobro no tiene un cliente dado de alta');
+  var d = facturaDatos_(q, i, c, getConfig_(), ingresos);
+  var r = crearFactura_(d);
+  // el cobro debe decir lo mismo que la factura: empresa guarda la base; particular, lo que paga (IVA incluido, menos IRPF)
+  var k = c.tipo_fiscal === 'empresa' ? 1 : 1 + d.iva / 100 - d.irpf / 100, old = lineasIng_(i);
+  var nuevas = d.lineas.map(function (l) { return { concepto: l.concepto, importe: r2_(l.base * k), cant: l.cant }; });
+  var igual = old.length === nuevas.length && old.every(function (o, j) { return Math.abs(num_(o.importe) / k - d.lineas[j].base) < 0.015; });
+  if (!igual) {
+    var rows = readRows_('Ingresos');
+    for (var e = 0; e < rows.length; e++) if (rows[e].id === i.id) {
+      var o = rows[e];
+      o.lineas = JSON.stringify(nuevas.map(function (n, j) { var p = old[j] || old[0] || {}; var x = { tipo: p.tipo || '', importe: n.importe, detalle: n.concepto }; if (n.cant > 0) x.cant = n.cant; return x; }));
+      o.importe = String(r2_(nuevas.reduce(function (s, n) { return s + n.importe; }, 0)));
+      upsert_('Ingresos', o); break;
+    }
+  }
+  return { numero: r.numero, url: r.url, fecha: d.fecha, cliente: d.cliente.nombre, base: d.totales.base, iva: d.totales.iva, irpf: d.totales.irpf, total: d.totales.total };
+}
