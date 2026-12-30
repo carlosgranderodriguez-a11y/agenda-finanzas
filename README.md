@@ -145,3 +145,6 @@ Hoja **Cola** del Google Sheet: `id | creado | accion | datos | estado | resulta
 - `refrescar`: la app vuelve a leer la hoja (para cambios hechos directamente en ella).
 
 Instalación (una vez): pega `apps-script/Code.gs` en Apps Script, guarda y ejecuta `instalarCola` (acepta los permisos). No hace falta volver a desplegar la aplicación web.
+
+## Colores en Google Calendar
+`apps-script/Colores.gs` (archivo aparte en el proyecto de Apps Script): pinta cada evento del calendario principal con el color de Google más parecido al de su área, con las mismas reglas que la app (área elegida a mano → nombre de cliente con área → palabras clave). Ejecuta `instalarColores` una vez: deja un disparador que repasa el calendario cada 10 minutos (de 7 días atrás a 120 días vista). Para forzar el color de un área, añade `gc:N` (N de 1 a 11) a sus palabras clave. `quitarColores` quita el disparador. No requiere publicar una versión nueva de la aplicación web.
