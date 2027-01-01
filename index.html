@@ -206,7 +206,7 @@ label.f{font-weight:600;letter-spacing:.06em}
 /* =========================================================
    AGENDA · FINANZAS — Carlos Grande
    ========================================================= */
-const VERSION = 'v105';
+const VERSION = 'v106';
 const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbyZM7ZBlN7ibU6Z72bBFwcFIzRF5v0oBH6jaqyvqRREasCss710YgSD7P4zWucRdVi8TQ/exec';
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -306,7 +306,7 @@ function tmpsDeCola() {
 try { tmpsDeCola(); } catch (e) {}
 const catOf = id => S.cats.find(c => c.id === id) || OTRO;
 // Tono suave de cada área para barras y puntos (solo aspecto; el color guardado del área no cambia)
-const SOFT = { '#1b5e48': '#7CCFB9', '#2f3f9e': '#7FB3E6', '#7a4e00': '#F4A261', '#a8471a': '#F08C7A', '#5e3f82': '#B7A3EC', '#9c2f5b': '#E58FB1', '#1f6e78': '#7EC8D8', '#5b6b12': '#B9CF7A', '#3b4a5e': '#A9B4C2', '#8a6a00': '#EBCB6B', '#4a4d55': '#B9BDC4' };
+const SOFT = { '#1b5e48': '#7CCFB9', '#2f3f9e': '#7FB3E6', '#7a4e00': '#F4A261', '#a8471a': '#F08C7A', '#5e3f82': '#B7A3EC', '#9c2f5b': '#E25C5C', '#1f6e78': '#7EC8D8', '#5b6b12': '#B9CF7A', '#3b4a5e': '#A9B4C2', '#8a6a00': '#EBCB6B', '#4a4d55': '#B9BDC4' };
 function softOf(k) { const f = String(k.fg || '').toLowerCase(); if (SOFT[f]) return SOFT[f]; try { if (lum(k.bg) <= 0.85) return k.bg; const a = hexRGB(k.bg), b = hexRGB(k.fg); return rgbHex(a.map((v, i) => v * 0.6 + b[i] * 0.4)); } catch (e) { return k.fg; } }
 function visibleCats(list) { const off = LS.get('af_areas_off', []); return list.filter(k => !off.includes(k.id)); }
 const AREA_PALETTE = [['#9C2F5B', '#F6DCE7'], ['#1F6E78', '#D3EBEE'], ['#5B6B12', '#E6ECCB'], ['#3B4A5E', '#DDE3EA'], ['#8A6A00', '#F4EABF'], ['#1B5E48', '#D6EDE2'], ['#2F3F9E', '#DCE1F6'], ['#A8471A', '#F7DDCC'], ['#5E3F82', '#E6DCF1'], ['#7A4E00', '#F3E4BF']];
