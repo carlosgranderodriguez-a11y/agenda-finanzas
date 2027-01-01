@@ -184,7 +184,7 @@ pre.code{background:var(--dark);color:#E8E9EC;border-radius:14px;padding:12px;fo
 /* =========================================================
    AGENDA · FINANZAS — Carlos Grande
    ========================================================= */
-const VERSION = 'v97';
+const VERSION = 'v102';
 const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbyZM7ZBlN7ibU6Z72bBFwcFIzRF5v0oBH6jaqyvqRREasCss710YgSD7P4zWucRdVi8TQ/exec';
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -539,7 +539,7 @@ function sesionesDe(cid, ym) {
 function markStale() { S.monthEv = {}; Object.keys(S.agenda).forEach(k => { if (S.agenda[k]) S.agenda[k]._stale = true; }); S._finFresh = false; }
 
 /* ---------- router ---------- */
-const ROUTES = { hoy: 'agenda', semana: 'agenda', resumen: 'fin', mes: 'fin', ingresos: 'fin', concepto: 'fin', areas: 'fin', facturas: 'fin', bonos: 'fin', caja: 'fin', efectivo: 'fin', gastos: 'fin', clientes: 'fin', ajustes: 'cfg' };
+const ROUTES = { hoy: 'agenda', semana: 'agenda', horas: 'agenda', resumen: 'fin', mes: 'fin', ingresos: 'fin', concepto: 'fin', areas: 'fin', facturas: 'fin', bonos: 'fin', caja: 'fin', efectivo: 'fin', gastos: 'fin', clientes: 'fin', ajustes: 'cfg' };
 function route() { const h = (location.hash || '#hoy').slice(1); return ROUTES[h] ? h : 'hoy'; }
 function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
 window.addEventListener('hashchange', () => { if (sheetShown()) closeSheet(true); window.scrollTo(0, 0); render(); });
@@ -549,6 +549,7 @@ function render() {
   const app = $('#app');
   if (r === 'hoy') app.innerHTML = viewHoy();
   else if (r === 'semana') app.innerHTML = viewSemana();
+  else if (r === 'horas') app.innerHTML = viewHoras();
   else if (r === 'resumen') app.innerHTML = viewResumen();
   else if (r === 'mes') app.innerHTML = viewMes();
   else if (r === 'ingresos') app.innerHTML = viewIngresos();
@@ -568,13 +569,14 @@ function renderNav(r) {
   const sec = ROUTES[r];
   const a = (h, t) => `<a href="#${h}" class="${r === h ? 'on' : ''}">${t}</a>`;
   if (sec === 'agenda' || sec === 'cfg')
-    $('#nav').innerHTML = a('hoy', 'Hoy') + a('semana', 'Semana') + `<button class="plus" aria-label="Nuevo evento" onclick="sheetEvento()">${ICON.plus}</button>` + a('resumen', 'Finanzas') + a('ajustes', 'Ajustes');
+    $('#nav').innerHTML = a('hoy', 'Hoy') + a('semana', 'Semana') + a('horas', 'Resumen') + `<button class="plus" aria-label="Nuevo evento" onclick="sheetEvento()">${ICON.plus}</button>` + a('resumen', 'Finanzas') + a('ajustes', 'Ajustes');
   else
     $('#nav').innerHTML = a('resumen', 'Resumen') + a('ingresos', 'Ingresos') + `<button class="plus" aria-label="Apuntar" onclick="sheetApuntar()">${ICON.plus}</button>` + a('facturas', 'Facturas') + a('gastos', 'Gastos') + a('hoy', 'Agenda');
-  $('#nav').className = 'nav' + (sec === 'agenda' || sec === 'cfg' ? '' : ' five');
+  $('#nav').className = 'nav five';
 }
 function afterRender(r) {
   if (r === 'hoy' || r === 'semana') { loadWeek(mondayOf(S.day)); if (!S.fin) loadFin(); }
+  if (r === 'horas') { loadWeek(mondayOf(S.day)); loadWeek(addDays(mondayOf(S.day), -7)); if (!S.fin) loadFin(); }
   if (r === 'hoy') dragInit();
   if (r === 'concepto' || r === 'efectivo') loadMonthEv(S.month);
   if (r === 'mes') { if (S.fin && S.month + '-01' < addDays(todayStr(), -120) && S._bonoLim !== 'todo') { S._bonoLim = 'todo'; S.bonoRange = ''; } loadMonthEv(S.month); loadBonoEv(); }
@@ -613,7 +615,57 @@ function weekEvents(mon) {
     if (!R.length) return e;
     const t = (e.title || '').toLowerCase(), r = R.find(r => t.includes(r.n));
     return r ? Object.assign({}, e, { cat: r.area }) : e;
-  });
+  }).map(e => { const a = actDe(e); return a ? Object.assign({}, e, { act: a, cat: perCat() }) : e; });
+}
+/* ---- actividades personales (cita médica, pádel, cena…): se clasifican por tipo, no son trabajo ni se cobran ---- */
+const ACT_DEF = [{ n: 'Cita médica', e: '🩺' }, { n: 'Pádel', e: '🎾' }, { n: 'Cena de amigos', e: '🍽️' }];
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+let _act = { k: null, t: ACT_DEF, m: {} };
+function actCfg() {
+  const c = (S.fin && S.fin.config) || {}, k = (c.actividades || '') + '|' + (c.eventos_act || '');
+  if (_act.k !== k) {
+    let t = null, m = {};
+    try { t = JSON.parse(c.actividades || 'null'); } catch (e) {}
+    try { m = JSON.parse(c.eventos_act || '{}') || {}; } catch (e) {}
+    _act = { k, t: Array.isArray(t) ? t.filter(x => x && x.n) : ACT_DEF, m };
+  }
+  return _act;
+}
+const actTipos = () => actCfg().t;
+const actEmoji = n => (actTipos().find(t => t.n === n) || {}).e || '📌';
+function actEmojiDe(n) {
+  const t = norm(n), G = [[/medic|dentist|fisio|doctor|analit|hospital/, '🩺'], [/padel|tenis/, '🎾'], [/cena|comida|restaurante|almuerzo/, '🍽️'], [/futbol|partido/, '⚽'], [/cumple/, '🎂'], [/viaje|vuelo/, '✈️'], [/famil|nin[oa]s|cole/, '👨‍👩‍👧'], [/gimnasio|entreno|correr|bici|nadar/, '🏃'], [/cine|teatro|concierto/, '🎬'], [/compra|recado|banco|gestion/, '🧾']];
+  const g = G.find(x => x[0].test(t)); return g ? g[1] : '📌';
+}
+// tipo de actividad personal de un evento: elegido a mano, o porque el título contiene el nombre del tipo
+function actDe(e) {
+  if (!e) return ''; if (e._act) return e._act;
+  const A = actCfg(); if (e.id && A.m[e.id] != null) return A.m[e.id] === '-' ? '' : A.m[e.id];
+  const t = norm(e.title); if (!t) return '';
+  const x = A.t.find(k => { const n = norm(k.n); return n.length >= 4 && t.includes(n); });
+  return x ? x.n : '';
+}
+const perCat = () => (S.cats.find(k => k.id === 'per') || S.cats.find(k => /personal/i.test(k.nombre || '')) || OTRO).id;
+async function saveActCfg(data, msg) {
+  if (!S.fin) { await loadFin(); if (!S.fin) { toast('Cargando…'); return false; } }
+  try { await api('saveConfig', { data }); S.fin.config = Object.assign(S.fin.config || {}, data); LS.set('af_fin_cache', S.fin); if (msg) toast(msg); return true; }
+  catch (e) { toast(e.message); return false; }
+}
+async function nuevoActTipo(n) {
+  n = String(n || '').trim(); if (!n) return '';
+  const L = actTipos().slice(), ya = L.find(t => norm(t.n) === norm(n)); if (ya) return ya.n;
+  L.push({ n, e: actEmojiDe(n) }); await saveActCfg({ actividades: JSON.stringify(L) }); return n;
+}
+async function addActTipo() { const i = $('#actNuevo'), n = i && i.value.trim(); if (!n) { toast('Escribe el nombre del tipo'); return; } await nuevoActTipo(n); render(); }
+async function delActTipo(j) {
+  const L = actTipos().slice(), t = L[j]; if (!t) return;
+  if (!await ask('¿Quitar el tipo «' + t.n + '»? Los eventos ya clasificados a mano lo conservan.', 'Quitar')) return;
+  L.splice(j, 1); await saveActCfg({ actividades: JSON.stringify(L) }, 'Tipo quitado'); render();
+}
+async function asignarAct(id, tipo) {
+  if (tipo === '+') { tipo = await nuevoActTipo((($('#actDetNuevo') || {}).value || '')); if (!tipo) { toast('Escribe el nombre del tipo'); return; } }
+  const M = Object.assign({}, actCfg().m); M[id] = tipo || '-';
+  if (await saveActCfg({ eventos_act: JSON.stringify(M) }, tipo ? 'Actividad personal: ' + tipo : 'Ya no es actividad personal')) { closeSheet(); render(); }
 }
 function dayEvents(d) { return weekEvents(mondayOf(d)).filter(e => e.start.slice(0, 10) === d); }
 
@@ -758,6 +810,9 @@ function sheetDetalle(id, start) {
     <h1 style="font-size:24px">${esc(e.title)}</h1>
     <div class="col" style="gap:6px"><span class="eyebrow">Área</span><div class="chips" style="flex-wrap:wrap">${S.cats.map(k => `<button type="button" class="chip ${e.cat === k.id ? 'on' : ''}" style="${e.cat === k.id ? `background:${k.fg};color:#fff` : `background:${k.bg};color:${k.fg}`}" onclick="asignarArea('${esc(e.id)}','${e.start}','${k.id}')">${esc(k.nombre)}</button>`).join('')}</div>
       <label class="row" style="gap:8px;font-size:13px;color:var(--muted)"><input type="checkbox" id="arKwOn" checked style="width:18px;height:18px;accent-color:var(--dark)"> Usar también para eventos que contengan <input class="in" id="arKw" value="${esc(kwSugerida(e.title))}" style="height:34px;width:130px;padding:0 10px;background:var(--bg);font-size:13px"></label></div>
+    ${e._tmp ? '' : `<div class="col" style="gap:6px"><span class="eyebrow">Actividad personal</span><div class="chips" style="flex-wrap:wrap">${actTipos().concat(e.act && !actTipos().some(t => t.n === e.act) ? [{ n: e.act, e: '📌' }] : []).map(t => `<button type="button" class="chip ${e.act === t.n ? 'on' : ''}" style="${e.act === t.n ? '' : 'background:var(--bg)'}" data-act="${esc(t.n)}" onclick="asignarAct('${esc(e.id)}',this.dataset.act)">${t.e || '📌'} ${esc(t.n)}</button>`).join('')}${e.act ? `<button type="button" class="chip" style="background:var(--bg)" onclick="asignarAct('${esc(e.id)}','')">✕ No es personal</button>` : ''}</div>
+      <div class="row" style="gap:6px"><input class="in grow" id="actDetNuevo" placeholder="Otro tipo (ej. Cumpleaños)" style="height:36px;background:var(--bg);font-size:13px"><button type="button" class="chip" style="background:var(--bg)" onclick="asignarAct('${esc(e.id)}','+')">Añadir</button></div>
+      <span class="muted" style="font-size:12px">Las actividades personales no cuentan como trabajo ni se cobran; salen aparte en el Resumen.</span></div>`}
     <div class="col" style="gap:4px">
       <span>${DIAS[(dd.getDay() + 6) % 7]} ${dd.getDate()} ${MESES[dd.getMonth()]} · ${e.allDay ? 'todo el día' : hm(e.start) + '–' + hm(e.end)}</span>
       ${e.location ? `<span class="muted">${esc(e.location)}</span>` : ''}
@@ -840,18 +895,23 @@ async function borrarEvento(id, calId, start) {
   try { await api('deleteEvent', { data: { id, calId } }); closeSheet(); toast('Evento borrado'); markStale(); loadWeek(mondayOf(S.day), true); }
   catch (e) { toast(e.message); }
 }
-function sheetEvento(atH) {
+function sheetEvento(atH, tipo) {
   const d = S.day;
   const now = new Date(); let h = now.getHours() + 1; if (h > 21) h = 9;
   const startV = atH != null ? pad(Math.floor(atH)) + ':' + pad(Math.round((atH % 1) * 60)) : pad(h) + ':00';
   openSheet(`<form class="stack" onsubmit="crearEvento(event)">
     <div class="row between"><h1 style="font-size:24px">Nuevo evento</h1><button type="button" class="chip" style="background:var(--bg)" onclick="sheetBloqueo('', '${d}', ${atH != null ? atH : 'null'})">🚫 Sala ocupada</button></div>
     <label class="f">Título<input class="in" name="title" placeholder="Ej. Readaptación · Marco (o elige cliente abajo)"></label>
-    <div class="opt" id="tipoCita"><button type="button" class="on" data-v="ses" onclick="pickTipoCita(this)">Sesión / trabajo</button><button type="button" data-v="reu" onclick="pickTipoCita(this)">🤝 Reunión · no se cobra</button></div>
-    <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">Área
+    <div class="opt" id="tipoCita"><button type="button" class="on" data-v="ses" onclick="pickTipoCita(this)">Sesión / trabajo</button><button type="button" data-v="reu" onclick="pickTipoCita(this)">🤝 Reunión</button><button type="button" data-v="act" onclick="pickTipoCita(this)">🎾 Personal</button></div>
+    <span class="muted" id="tipoHint" style="font-size:12px;display:none"></span>
+    <div class="col" id="actSec" style="display:none;gap:6px"><span class="eyebrow">Tipo de actividad</span>
+      <div class="chips" id="actpick" style="flex-wrap:wrap">${actTipos().map((t, i) => `<button type="button" class="chip ${i === 0 ? 'on' : ''}" data-act="${esc(t.n)}" style="${i === 0 ? '' : 'background:var(--bg)'}" onclick="pickAct(this)">${t.e || '📌'} ${esc(t.n)}</button>`).join('')}</div>
+      <input class="in" name="actNew" placeholder="Otro tipo (ej. Cumpleaños): se guarda para la próxima" oninput="if(this.value.trim())pickAct(null)">
+    </div>
+    <div class="f" id="areaSec" style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">Área
       <div class="chips" id="catpick" style="flex-wrap:wrap">${S.cats.map((c, i) => `<button type="button" class="chip ${i === 0 ? 'on' : ''}" data-cat="${c.id}" style="${i === 0 ? '' : `background:${c.bg};color:${c.fg}`}" onclick="pickCat(this)">${esc(c.nombre)}</button>`).join('')}</div>
     </div>
-    <div class="col" style="gap:6px"><span class="eyebrow">Cliente (opcional)</span><div class="col" id="clipick" style="gap:6px">${cliChips(S.cats[0] && S.cats[0].id)}</div><div id="cliInfo"></div></div>
+    <div class="col" id="cliSec" style="gap:6px"><span class="eyebrow">Cliente (opcional)</span><div class="col" id="clipick" style="gap:6px">${cliChips(S.cats[0] && S.cats[0].id)}</div><div id="cliInfo"></div></div>
     <label class="f">Día<input class="in" type="date" name="date" value="${d}" required></label>
     <div class="grid2">
       <label class="f">Empieza<input class="in" type="time" name="start" value="${startV}" required oninput="finAuto(this)"></label>
@@ -872,7 +932,9 @@ function sheetEvento(atH) {
     </div>
     <button class="btn dark" type="submit">Guardar en Google Calendar</button>
   </form>`);
+  if (tipo) { const b = document.querySelector('#tipoCita button[data-v="' + tipo + '"]'); if (b) pickTipoCita(b); }
 }
+function pickAct(b) { document.querySelectorAll('#actpick .chip').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.style.background = on ? '' : 'var(--bg)'; }); if (b) { const i = document.querySelector('#sheet form [name=actNew]'); if (i) i.value = ''; } }
 // estado de pagos del cliente: sesiones del bono que le quedan, hechas sin pagar y lo que debe
 function cliEstadoHTML(cid) {
   if (!S.fin) return '';
@@ -989,9 +1051,10 @@ async function guardarEventoBg(data, tmp, mon) {
       // recuerda el área elegida para este evento (y toda su serie si se repite)
       if (!S.fin) { try { S.fin = await api('finanzas'); S._finFresh = true; } catch (e) {} }
       if (S.fin) {
-        const M = evAreaMap(); M[r.id] = data.cat; const v = JSON.stringify(M);
-        S.fin.config = Object.assign(S.fin.config || {}, { eventos_area: v }); LS.set('af_fin_cache', S.fin);
-        api('saveConfig', { data: { eventos_area: v } }).catch(() => {});
+        const M = evAreaMap(); M[r.id] = data.cat; const up = { eventos_area: JSON.stringify(M) };
+        if (data.act) { const A = Object.assign({}, actCfg().m); A[r.id] = data.act; up.eventos_act = JSON.stringify(A); }
+        S.fin.config = Object.assign(S.fin.config || {}, up); LS.set('af_fin_cache', S.fin);
+        api('saveConfig', { data: up }).catch(() => {});
       }
     }
     S.monthEv = {}; S.bonoRange = '';
@@ -1075,20 +1138,31 @@ function quitarPendiente(id, start) {
 let tmpRid = '';
 function pickTipoCita(b) {
   document.querySelectorAll('#tipoCita button').forEach(x => x.classList.toggle('on', x === b));
-  const reu = b.dataset.v === 'reu', p = $('#pagaSec'); if (p) p.style.display = reu ? 'none' : '';
+  const v = b.dataset.v, act = v === 'act', reu = v === 'reu' || act, p = $('#pagaSec'); if (p) p.style.display = reu ? 'none' : '';
+  const sh = (id, on, d) => { const x = $(id); if (x) x.style.display = on ? (d || '') : 'none'; };
+  sh('#actSec', act, 'flex'); sh('#areaSec', !act, 'flex'); sh('#cliSec', !act, 'flex');
+  const th = $('#tipoHint'); if (th) { th.style.display = v === 'ses' ? 'none' : ''; th.textContent = act ? 'Algo tuyo (médico, pádel, una cena…): no cuenta como trabajo ni se cobra. El título es opcional.' : 'No se cobra ni gasta bono.'; }
+  const ti = document.querySelector('#sheet form [name=title]'); if (ti) ti.placeholder = act ? 'Detalle opcional (ej. con Luis, dentista…)' : 'Ej. Readaptación · Marco (o elige cliente abajo)';
   if (reu) { const o = document.querySelector('#bonoOpt button[data-v="0"]'); if (o) pickBono(o); }
 }
 async function crearEvento(ev) {
   ev.preventDefault();
   const f = ev.target, btn = f.querySelector('button[type=submit]');
-  const cat = (document.querySelector('#catpick .chip.on') || {}).dataset?.cat || 'otro';
+  const tipoCita = ((document.querySelector('#tipoCita button.on') || {}).dataset || {}).v || 'ses', esAct = tipoCita === 'act';
+  let act = '';
+  if (esAct) {
+    act = f.actNew.value.trim() ? await nuevoActTipo(f.actNew.value) : ((document.querySelector('#actpick .chip.on') || {}).dataset || {}).act || '';
+    if (!act) { toast('Elige el tipo de actividad'); return; }
+  }
+  const cat = esAct ? perCat() : (document.querySelector('#catpick .chip.on') || {}).dataset?.cat || 'otro';
   const date = f.date.value;
-  if (NCE && (NCE.nombre || '').trim() && !document.querySelector('#clipick .chip.on')) { if (!await crearCliEvento()) return; }
-  const cb = document.querySelector('#clipick .chip.on'); const cli = cb ? clienteOf(cb.dataset.cid) : null;
+  if (!esAct && NCE && (NCE.nombre || '').trim() && !document.querySelector('#clipick .chip.on')) { if (!await crearCliEvento()) return; }
+  const cb = esAct ? null : document.querySelector('#clipick .chip.on'); const cli = cb ? clienteOf(cb.dataset.cid) : null;
   let title = f.title.value.trim();
+  if (esAct) title = !title ? act : norm(title).includes(norm(act)) ? title : act + ' · ' + title;
   if (cli) { if (!title) title = cli.nombre; else if (!title.toLowerCase().includes(cli.nombre.trim().toLowerCase())) title += ' · ' + cli.nombre; }
   if (!title) { toast('Pon un título o elige un cliente'); return; }
-  if (((document.querySelector('#tipoCita button.on') || {}).dataset || {}).v === 'reu' && !noCobra({ title })) title = 'Reunión · ' + title;
+  if (tipoCita === 'reu' && !esReunion({ title })) title = 'Reunión · ' + title;
   if (f.end.value <= f.start.value) { toast('La hora de fin debe ser posterior'); return; }
   const bv = ((document.querySelector('#bonoOpt button.on') || {}).dataset || {}).v || '0'; let bono = null;
   if (bv !== '0') {
@@ -1105,10 +1179,10 @@ async function crearEvento(ev) {
     const cada = +((document.querySelector('#repOpt button.on') || {}).dataset || {}).v || 0;
     const repetir = cada ? { cada, hasta: f.sinfin.checked ? '' : f.hasta.value } : null;
     if (repetir && repetir.hasta && repetir.hasta < date) { toast('La fecha «hasta» es anterior al evento'); btn.disabled = false; btn.textContent = 'Guardar en Google Calendar'; return; }
-    const data = { title, cat, start: date + 'T' + f.start.value, end: date + 'T' + f.end.value, location: f.location.value.trim(), repetir, rid: uid() };
+    const data = { title, cat, start: date + 'T' + f.start.value, end: date + 'T' + f.end.value, location: f.location.value.trim(), repetir, rid: uid() }; if (act) data.act = act;
     tmpRid = data.rid;
     // 1) aparece al instante en la agenda con su área; 2) se guarda en Google Calendar por detrás
-    const mon = mondayOf(date), tmp = { id: 'tmp' + uid(), rid: tmpRid, cal: 'Guardando…', calId: '', title, start: data.start + ':00', end: data.end + ':00', allDay: false, location: data.location, cat, _tmp: true };
+    const mon = mondayOf(date), tmp = { id: 'tmp' + uid(), rid: tmpRid, cal: 'Guardando…', calId: '', title, start: data.start + ':00', end: data.end + ':00', allDay: false, location: data.location, cat, _tmp: true }; if (act) tmp._act = act;
     if (!S.agenda[mon]) S.agenda[mon] = [];
     S.agenda[mon].push(tmp); S.agenda[mon].sort((a, b) => a.start < b.start ? -1 : 1);
     S.tmpArea = S.tmpArea || {}; S.tmpArea[tmp.id] = cat;
@@ -1167,6 +1241,67 @@ function viewSemana() {
       <div class="wg" style="margin-bottom:6px"><div class="hours"></div><div class="days">${DL.map((l, i) => `<div style="text-align:center;font-size:11px;font-weight:700;color:${addDays(mon, i) === todayStr() ? 'var(--now)' : 'var(--muted)'}">${l} ${parseD(addDays(mon, i)).getDate()}</div>`).join('')}</div></div>
       <div class="wg"><div class="hours" style="height:${H}px">${hours}</div><div class="days">${days}</div></div>
     </div>
+  </div>`;
+}
+
+/* =================== AGENDA: RESUMEN DE LA SEMANA (horas por sector) =================== */
+function durEv(e) { if (e.allDay) return 0; const a = hoursOf(e.start); let b = hoursOf(e.end); if (e.end.slice(0, 10) > e.start.slice(0, 10)) b = 24; return Math.max(0, b - a); }
+function resumenSemana(mon) {
+  const R = { work: {}, n: {}, reu: 0, per: {}, otro: [], otroH: 0, days: [0, 1, 2, 3, 4, 5, 6].map(() => ({})), total: 0, perH: 0 };
+  weekEvents(mon).forEach(e => {
+    const h = durEv(e), di = Math.round((parseD(e.start.slice(0, 10)) - parseD(mon)) / 86400000);
+    if (e.act || e.cat === perCat() && e.cat !== 'otro') { if (e.allDay && !e.act) return; const k = e.act || 'Personal · sin clasificar', x = R.per[k] || (R.per[k] = { h: 0, ev: [] }); x.h += h; x.ev.push(e); R.perH += h; return; }
+    if (e.allDay) return;
+    if (e.cat === 'otro' || !S.cats.some(c => c.id === e.cat)) { R.otro.push(e); R.otroH += h; return; }
+    R.work[e.cat] = (R.work[e.cat] || 0) + h; R.n[e.cat] = (R.n[e.cat] || 0) + 1; R.total += h; if (esReunion(e)) R.reu += h;
+    if (di >= 0 && di < 7) R.days[di][e.cat] = (R.days[di][e.cat] || 0) + h;
+  });
+  return R;
+}
+function viewHoras() {
+  const mon = mondayOf(S.day), prev = addDays(mon, -7), R = resumenSemana(mon), known = !!S.agenda[mon];
+  const md = parseD(mon), sd = parseD(addDays(mon, 6));
+  const onejan = new Date(md.getFullYear(), 0, 4);
+  const wk = 1 + Math.round(((md - onejan) / 86400000 - 3 + ((onejan.getDay() + 6) % 7)) / 7);
+  const cats = S.cats.filter(c => R.work[c.id]).sort((a, b) => R.work[b.id] - R.work[a.id]);
+  const P = S.agenda[prev] ? resumenSemana(prev) : null, dif = P ? R.total - P.total : 0;
+  const dayTot = R.days.map(o => Object.values(o).reduce((a, b) => a + b, 0)), maxDay = Math.max(1, ...dayTot);
+  const evLine = e => { const d = parseD(e.start); return `<button class="li" style="padding:8px 0" onclick="sheetDetalle('${esc(e.id)}','${e.start}')"><span class="muted" style="font-size:12px;width:86px;flex:none">${DL[(d.getDay() + 6) % 7]} ${d.getDate()} · ${e.allDay ? 'día' : hm(e.start)}</span><span class="grow" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.title)}</span><span class="muted" style="font-size:12px">${e.allDay ? '' : hfmt(durEv(e)) + ' h'}</span></button>`; };
+  const perK = Object.keys(R.per).sort((a, b) => R.per[b].h - R.per[a].h || R.per[b].ev.length - R.per[a].ev.length);
+  return `<div class="stack">
+    ${demoBanner()}
+    <div class="row between" style="align-items:flex-end">
+      <div class="col" style="gap:2px"><span class="eyebrow">Resumen · semana ${wk}${mon === mondayOf(todayStr()) ? ' · esta' : ''}</span><h1 style="font-size:28px">${md.getDate()} ${MES_C[md.getMonth()]} – ${sd.getDate()} ${MES_C[sd.getMonth()]}</h1></div>
+      <div class="col" style="align-items:flex-end"><span class="big" style="font-size:22px">${hfmt(R.total)} h</span><span class="muted" style="font-size:12px">de trabajo ${S.loadingWeek[mon] ? '<span class="spin"></span>' : ''}</span></div>
+    </div>
+    <div class="row">
+      <button class="iconbtn" aria-label="Semana anterior" onclick="S.day=addDays(S.day,-7);render()">${ICON.left}</button>
+      <div class="grow"></div>
+      ${mon !== mondayOf(todayStr()) ? `<button class="chip" onclick="S.day=todayStr();render()">Esta semana</button>` : ''}
+      <button class="iconbtn" aria-label="Recargar" onclick="S._manualRefresh=true;loadWeek('${mon}',true)">${ICON.refresh}</button>
+      <button class="iconbtn" aria-label="Semana siguiente" onclick="S.day=addDays(S.day,7);render()">${ICON.right}</button>
+    </div>
+    ${!known && S.loadingWeek[mon] ? `<div class="empty"><span class="spin"></span> Cargando agenda…</div>` : `
+    <div class="card stack" style="gap:12px">
+      <div class="row between"><b>Horas trabajadas por sector</b>${P ? `<span class="muted" style="font-size:12px">sem. anterior ${hfmt(P.total)} h${Math.abs(dif) >= 0.05 ? ` · <b style="color:${dif > 0 ? 'var(--ink)' : 'var(--muted)'}">${dif > 0 ? '+' : '−'}${hfmt(Math.abs(dif))} h</b>` : ''}</span>` : ''}</div>
+      ${cats.length ? `<div class="catbar">${cats.map(c => `<span style="flex:${R.work[c.id]};background:${c.fg}"></span>`).join('')}</div>
+      <div class="col">${cats.map(c => { const h = R.work[c.id], ph = P ? (P.work[c.id] || 0) : null; return `<div class="li" style="padding:10px 0"><i style="width:10px;height:10px;border-radius:5px;background:${c.fg};flex:none"></i><span class="col grow" style="gap:1px"><b style="font-size:14px">${esc(c.nombre)}</b><span class="muted" style="font-size:12px">${R.n[c.id]} bloque${R.n[c.id] === 1 ? '' : 's'} · ${Math.round(h / R.total * 100)} %${ph != null ? ' · antes ' + hfmt(ph) + ' h' : ''}</span></span><b class="big" style="font-size:18px">${hfmt(h)} h</b></div>`; }).join('')}</div>
+      ${R.reu ? `<span class="muted" style="font-size:12px">🤝 De ellas, ${hfmt(R.reu)} h en reuniones (no se cobran).</span>` : ''}` : `<span class="muted" style="font-size:13px">No hay horas de trabajo esta semana.</span>`}
+    </div>
+    ${R.total ? `<div class="card stack" style="gap:8px">
+      <b>Por día</b>
+      ${R.days.map((o, i) => { const di = addDays(mon, i); return `<button class="row" style="gap:10px;border:0;background:none;padding:2px 0;width:100%" onclick="S.day='${di}';go('hoy')"><span style="width:38px;flex:none;text-align:left;font-size:12px;font-weight:700;color:${di === todayStr() ? 'var(--now)' : 'var(--muted)'}">${DL[i]} ${parseD(di).getDate()}</span><span class="grow" style="height:12px;border-radius:6px;background:var(--bg);overflow:hidden;display:flex"><span style="display:flex;width:${dayTot[i] / maxDay * 100}%;gap:1px">${S.cats.filter(c => o[c.id]).map(c => `<span style="flex:${o[c.id]};background:${c.fg}"></span>`).join('')}</span></span><b style="width:44px;flex:none;text-align:right;font-size:13px">${dayTot[i] ? hfmt(dayTot[i]) + ' h' : '–'}</b></button>`; }).join('')}
+    </div>` : ''}
+    <div class="card stack" style="gap:8px">
+      <div class="row between"><b>Actividades personales</b><span class="muted" style="font-size:12px">${R.perH ? hfmt(R.perH) + ' h · ' : ''}no es trabajo</span></div>
+      ${perK.length ? perK.map(k => `<div class="col" style="gap:0"><div class="row between" style="padding-top:4px"><b style="font-size:14px">${k === 'Personal · sin clasificar' ? '📌' : actEmoji(k)} ${esc(k)} <span class="muted" style="font-weight:600;font-size:12px">· ${R.per[k].ev.length}</span></b><b style="font-size:14px">${R.per[k].h ? hfmt(R.per[k].h) + ' h' : ''}</b></div>${R.per[k].ev.map(evLine).join('')}</div>`).join('') : `<span class="muted" style="font-size:13px">Nada apuntado esta semana.</span>`}
+      <button class="btn" style="background:var(--bg)" onclick="sheetEvento(null,'act')">+ Añadir actividad personal</button>
+    </div>
+    ${R.otro.length ? `<div class="card stack" style="gap:4px">
+      <div class="row between"><b>Sin área</b><span class="muted" style="font-size:12px">${hfmt(R.otroH)} h sin contar</span></div>
+      <span class="muted" style="font-size:12px">Toca cada uno para ponerle área o marcarlo como actividad personal.</span>
+      ${R.otro.map(evLine).join('')}
+    </div>` : ''}`}
   </div>`;
 }
 
@@ -2266,6 +2401,12 @@ function viewAjustes() {
       ${bloqueos().map(b => `<button class="li" onclick="sheetBloqueo('${b.id}')"><span class="col grow" style="gap:2px;text-align:left"><b style="font-size:14px">${esc(b.nombre || 'Sala ocupada')}</b><span class="muted" style="font-size:12px">${esc(bloqueoTxt(b))}</span></span><span>›</span></button>`).join('') || '<span class="muted" style="font-size:12px">Aún no hay ninguna.</span>'}
       <button class="btn" style="background:var(--bg)" onclick="sheetBloqueo()">+ Añadir horas de sala ocupada</button>
     </div>` : ''}
+    ${S.fin ? `<div class="card stack" style="gap:8px">
+      <b>Tipos de actividad personal</b>
+      <span class="muted" style="font-size:13px">Para clasificar lo que no es trabajo (médico, pádel, cenas…). Al crear un evento elige «🎾 Personal». Un evento cuyo título contenga el nombre del tipo se clasifica solo.</span>
+      <div class="chips" style="flex-wrap:wrap">${actTipos().map((t, j) => `<span class="chip" style="background:var(--bg);display:inline-flex;align-items:center;gap:6px">${t.e || '📌'} ${esc(t.n)}<button type="button" aria-label="Quitar ${esc(t.n)}" onclick="delActTipo(${j})" style="border:0;background:none;font-size:14px;color:var(--muted);padding:0 2px">✕</button></span>`).join('') || '<span class="muted" style="font-size:12px">Aún no hay ninguno.</span>'}</div>
+      <div class="row" style="gap:6px"><input class="in grow" id="actNuevo" placeholder="Nuevo tipo (ej. Cumpleaños)" style="background:var(--bg)"><button class="btn" style="background:var(--bg);padding:0 16px" onclick="addActTipo()">Añadir</button></div>
+    </div>` : ''}
     ${S.fin ? `<div class="card stack">
       <b>Conceptos de ingreso</b>
       <span class="muted" style="font-size:13px">Separados por comas. El orden decide el color.</span>
@@ -2949,7 +3090,8 @@ function sheetCobrarTramo(cid) {
   if (P.length) { VT.imp = String(Math.round(P.length * precioSesion(cid) * 100) / 100 || vtPrecio(cid, P.length) || ''); renderVenta(); }
 }
 // reuniones, llamadas… con un cliente: no son sesiones, no se cobran ni gastan bono
-const noCobra = e => /(^|[^a-záéíóúñ])(reuni[oó]n|reuniones|meeting|llamada|videollamada)([^a-záéíóúñ]|$)/i.test((e && e.title) || '');
+const noCobra = e => esReunion(e) || !!actDe(e);
+const esReunion = e => /(^|[^a-záéíóúñ])(reuni[oó]n|reuniones|meeting|llamada|videollamada)([^a-záéíóúñ]|$)/i.test((e && e.title) || '');
 function mesSesiones(ym) {
   const evs = S.monthEv[ym]; if (!evs || !S.fin) return null;
   const excl = new Set(sesExcl()), now = nowLocal(), cache = {}, seen = new Set();
@@ -3329,6 +3471,7 @@ async function guardarVenta(ev) {
 // en la ficha de un evento: a qué bono cuenta y opción de no descontarlo
 function bonoEnEvento(e) {
   if (!S.fin) return '';
+  if (actDe(e)) return `<div class="card" style="background:var(--bg);font-size:13px">${actEmoji(actDe(e))} <b>Actividad personal · ${esc(actDe(e))}</b>: no cuenta como trabajo ni se cobra.</div>`;
   if (noCobra(e)) return `<div class="card" style="background:var(--bg);font-size:13px">🤝 <b>Reunión</b>: no cuenta como sesión ni se cobra.</div>`;
   const c = cliDeEvento(e); if (!c || !estadoBono(c.id)) return '';
   const excl = sesExcl().includes(evKey(e));

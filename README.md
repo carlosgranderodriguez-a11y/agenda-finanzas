@@ -148,3 +148,8 @@ Instalación (una vez): pega `apps-script/Code.gs` en Apps Script, guarda y ejec
 
 ## Colores en Google Calendar
 `apps-script/Colores.gs` (archivo aparte en el proyecto de Apps Script): pinta cada evento del calendario principal con el color de Google más parecido al de su área, con las mismas reglas que la app (área elegida a mano → nombre de cliente con área → palabras clave). Ejecuta `instalarColores` una vez: deja un disparador que repasa el calendario cada 10 minutos (de 7 días atrás a 120 días vista). Para forzar el color de un área, añade `gc:N` (N de 1 a 11) a sus palabras clave. `quitarColores` quita el disparador. No requiere publicar una versión nueva de la aplicación web.
+
+## Resumen de la semana y actividades personales (v102)
+Pestaña **Resumen** (abajo, junto a Hoy y Semana): horas trabajadas en cada sector (área) en la semana, con nº de bloques, porcentaje y comparación con la semana anterior; reparto por día; y, aparte, las actividades personales por tipo. Lo que no tiene área sale en «Sin área» para clasificarlo con un toque.
+
+**Actividades personales**: en «Nuevo evento» elige «🎾 Personal» y el tipo (Cita médica, Pádel, Cena de amigos o uno nuevo que escribas; se guarda para la próxima). No cuentan como trabajo, no se cobran ni gastan bono. Un evento ya existente se clasifica desde su ficha («Actividad personal»), y cualquier evento cuyo título contenga el nombre de un tipo se clasifica solo. Los tipos se gestionan en Ajustes → «Tipos de actividad personal». Se guardan en Config (`actividades`, `eventos_act`); no hace falta tocar el Apps Script.
