@@ -153,3 +153,13 @@ Instalación (una vez): pega `apps-script/Code.gs` en Apps Script, guarda y ejec
 Pestaña **Resumen** (abajo, junto a Hoy y Semana): horas trabajadas en cada sector (área) en la semana, con nº de bloques, porcentaje y comparación con la semana anterior; reparto por día; y, aparte, las actividades personales por tipo. Lo que no tiene área sale en «Sin área» para clasificarlo con un toque.
 
 **Actividades personales**: en «Nuevo evento» elige «🎾 Personal» y el tipo (Cita médica, Pádel, Cena de amigos o uno nuevo que escribas; se guarda para la próxima). No cuentan como trabajo, no se cobran ni gastan bono. Un evento ya existente se clasifica desde su ficha («Actividad personal»), y cualquier evento cuyo título contenga el nombre de un tipo se clasifica solo. Los tipos se gestionan en Ajustes → «Tipos de actividad personal». Se guardan en Config (`actividades`, `eventos_act`); no hace falta tocar el Apps Script.
+
+## v103 · Nuevo aspecto (2 ene 2027)
+
+Solo cambia cómo se ve; el funcionamiento es el mismo.
+
+- Tipografía: Barlow para el texto y Barlow Condensed para títulos, fechas e importes (antes DM Sans y Bricolage Grotesque).
+- Fondo gris claro con tarjetas blancas, en lugar del beige.
+- Menú inferior blanco flotante, con la pestaña activa en negro y el botón «+» en naranja.
+- Acento naranja (`--accent`, `--pop`) en lugar del azul añil. Los colores de cada área no cambian.
+- El widget de iPhone (`widget.js`) no se ha tocado.

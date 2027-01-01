@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agenda · Finanzas</title>
-<meta name="theme-color" content="#F4F2ED">
+<meta name="theme-color" content="#F3F4F6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,18 +13,18 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --bg:#F4F2ED; --card:#FFFFFF; --ink:#17181C; --muted:#5C5F66; --line:#E2DED5; --soft:#ECE9E2;
-  --dark:#17181C; --dark2:#26282E; --dmuted:#A9ACB4;
+  --bg:#F3F4F6; --card:#FFFFFF; --ink:#0B0B0C; --muted:#55595F; --line:#DCDDDF; --soft:#E9EAED;
+  --dark:#0B0B0C; --dark2:#232427; --dmuted:#B4B7BC;
   --ok:#1B5E48; --okbg:#D6EDE2; --warn:#7A4E00; --warnbg:#F3E4BF; --bad:#9E2A17; --badbg:#F6D5CF;
-  --accent:#2F3F9E; --now:#D9412B;
-  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --accent:#C2340F; --now:#C2340F; --pop:#FF5A2E;
+  --display:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:15px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Barlow',system-ui,sans-serif;font-size:15px}
 body{min-height:100vh;overscroll-behavior-y:none}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer}
@@ -87,7 +87,7 @@ textarea.in{height:auto;min-height:70px;padding:12px 14px;resize:vertical}
 .tl .hl{position:absolute;left:0;width:40px;font-size:11px;color:var(--muted);transform:translateY(-7px)}
 .tl .lane{position:absolute;left:46px;right:0;top:0;bottom:0}
 .clirow{display:flex;flex-direction:row;align-items:center;text-align:left;width:100%;justify-content:flex-start;gap:10px;height:auto;min-height:42px;padding:6px 10px;border-radius:12px}
-.sala{position:absolute;left:0;right:0;border:0;border-radius:12px;background:repeating-linear-gradient(135deg,#E6E3DC 0 8px,#EFECE6 8px 16px);color:#6B6E75;font-size:12px;font-weight:700;text-align:left;padding:6px 10px;display:flex;align-items:flex-start;overflow:hidden}
+.sala{position:absolute;left:0;right:0;border:0;border-radius:12px;background:repeating-linear-gradient(135deg,#E4E6EA 0 8px,#EEEFF2 8px 16px);color:#6B6E75;font-size:12px;font-weight:700;text-align:left;padding:6px 10px;display:flex;align-items:flex-start;overflow:hidden}
 .wg .sala{border-radius:6px;padding:0;font-size:0}
 .ev.drag{z-index:5;box-shadow:0 10px 24px #0003;transform:scale(1.03);opacity:.95}
 .ev.drag::after{content:attr(data-lbl);position:absolute;right:8px;top:6px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:2px 7px}
@@ -100,7 +100,7 @@ textarea.in{height:auto;min-height:70px;padding:12px 14px;resize:vertical}
 .ev .s{font-size:12px}
 .ev.short{flex-direction:row;align-items:center;justify-content:space-between;padding:0 10px}
 .ev.short .t{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gap{pointer-events:none;position:absolute;left:46px;right:0;border:1.5px dashed #CFCAC0;border-radius:12px;color:var(--muted);font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 12px}
+.gap{pointer-events:none;position:absolute;left:46px;right:0;border:1.5px dashed #C9CDD4;border-radius:12px;color:var(--muted);font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 12px}
 .nowline{position:absolute;left:38px;right:0;display:flex;align-items:center;z-index:5;pointer-events:none}
 .nowline i{width:9px;height:9px;border-radius:5px;background:var(--now)} .nowline b{flex:1;border-top:2px solid var(--now)}
 .allday{display:flex;flex-wrap:wrap;gap:6px}
@@ -126,10 +126,10 @@ textarea.in{height:auto;min-height:70px;padding:12px 14px;resize:vertical}
 .hero .mini span:first-child{font-size:11px;color:var(--dmuted)} .hero .mini span:last-child{font-size:16px;font-weight:700}
 .bars{display:flex;align-items:flex-end;gap:6px;height:110px}
 .bars button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;height:100%;justify-content:flex-end}
-.bars button span:first-child{width:100%;border-radius:5px;background:#D8D3C8;min-height:2px}
+.bars button span:first-child{width:100%;border-radius:5px;background:#D5D7DB;min-height:2px}
 .bars button.on span:first-child{background:var(--dark)}
 .bars button span:last-child{font-size:9px;color:var(--muted)}
-.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEEBE4;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ECEDF0;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
 .li:last-child{border-bottom:0}
 .av{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
 .stat{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
@@ -170,6 +170,28 @@ textarea.in{height:auto;min-height:70px;padding:12px 14px;resize:vertical}
 .demo{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:600}
 pre.code{background:var(--dark);color:#E8E9EC;border-radius:14px;padding:12px;font-size:11px;overflow:auto;max-height:200px;white-space:pre-wrap;word-break:break-all}
 
+
+/* estilo v103: gris claro + Barlow (solo aspecto) */
+h1{text-transform:uppercase;letter-spacing:0;font-weight:700;line-height:1.02}
+.big{letter-spacing:0;font-weight:700;line-height:1.05}
+.eyebrow{font-weight:600;letter-spacing:.08em}
+label.f{font-weight:600;letter-spacing:.06em}
+.nav{background:var(--card);box-shadow:0 6px 24px rgba(11,11,12,.10)}
+.nav a{color:var(--muted);font-weight:500;border-radius:14px}
+.nav a.on{background:var(--dark);color:#fff;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:12px 11px}
+.nav.five a.on{padding:12px 8px}
+.nav .plus{background:var(--pop)}
+.wd .n{font-family:var(--display);font-size:22px;font-weight:600;line-height:1}
+.wd.on .n{font-weight:700}
+.mcal .d .n{font-family:var(--display);font-size:18px;font-weight:600}
+.ev{border-radius:14px}
+.ev .k{font-weight:600;letter-spacing:.06em}
+.ev .t{font-weight:600}
+.chip{font-weight:500}.chip.on{font-weight:600}
+.btn{font-weight:600}
+.badge,.dp{font-weight:600}
+.stat span:last-child{font-size:21px;font-weight:700}
+.hero .mini span:last-child{font-family:var(--display);font-size:21px;font-weight:700}
 </style>
 </head>
 <body>
@@ -184,7 +206,7 @@ pre.code{background:var(--dark);color:#E8E9EC;border-radius:14px;padding:12px;fo
 /* =========================================================
    AGENDA · FINANZAS — Carlos Grande
    ========================================================= */
-const VERSION = 'v102';
+const VERSION = 'v103';
 const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbyZM7ZBlN7ibU6Z72bBFwcFIzRF5v0oBH6jaqyvqRREasCss710YgSD7P4zWucRdVi8TQ/exec';
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -197,7 +219,7 @@ const DEFAULT_CATS = [
   { id: 'tri', nombre: 'Triatlón', fg: '#A8471A', bg: '#F7DDCC' },
   { id: 'per', nombre: 'Personal', fg: '#5E3F82', bg: '#E6DCF1' }
 ];
-const OTRO = { id: 'otro', nombre: 'Otros', fg: '#4A4D55', bg: '#E6E3DC' };
+const OTRO = { id: 'otro', nombre: 'Otros', fg: '#4A4D55', bg: '#E4E6EA' };
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const MES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
@@ -405,7 +427,7 @@ function netBar() {
   if (!off && !q) return '';
   const ts = LS.get('af_lastsync', 0), d = ts ? new Date(ts) : null;
   const cuando = d ? (ymd(d) === todayStr() ? 'de las ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) : 'del ' + d.getDate() + ' ' + MES_C[d.getMonth()]) : 'guardados';
-  return `<div id="netbar" class="row" style="gap:8px;background:${off ? '#E6E3DC' : 'var(--warnbg)'};color:${off ? '#3A3C42' : 'var(--warn)'};border-radius:12px;padding:8px 12px;font-size:12px;font-weight:600">
+  return `<div id="netbar" class="row" style="gap:8px;background:${off ? '#E4E6EA' : 'var(--warnbg)'};color:${off ? '#3A3C42' : 'var(--warn)'};border-radius:12px;padding:8px 12px;font-size:12px;font-weight:600">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex:none">${off ? '<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2.3-1.6M12 20h.01"/>' : '<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>'}</svg>
     <span class="grow">${off ? 'Sin conexión · datos ' + cuando : 'Conexión recuperada'}${q ? ' · ' + q + ' cambio' + (q === 1 ? '' : 's') + ' por enviar' : ''}</span>
     ${!off && q ? `<button class="chip" style="height:28px;background:var(--dark);color:#fff" onclick="flushQueue()">Enviar</button>` : ''}
@@ -684,7 +706,7 @@ function sheetBloqueo(id, fecha, ini) {
 }
 function renderBloqueo() {
   openSheet(`<form class="stack" onsubmit="guardarBloqueo(event)">
-    <h1 style="font-size:24px">${BQ.id ? 'Sala ocupada' : 'Nueva hora de sala ocupada'}</h1>
+    <h1 style="font-size:30px">${BQ.id ? 'Sala ocupada' : 'Nueva hora de sala ocupada'}</h1>
     <span class="muted" style="font-size:13px">Horas en las que la sala tiene otras actividades: no es trabajo tuyo ni se cobra. Se ven sombreadas en la agenda y no cuentan como hueco libre.</span>
     <label class="f">Nombre<input class="in" value="${esc(BQ.nombre)}" oninput="BQ.nombre=this.value" placeholder="Ej. Sala ocupada · clases de yoga"></label>
     <div class="opt"><button type="button" class="${BQ.modo === 'semana' ? 'on' : ''}" onclick="BQ.modo='semana';renderBloqueo()">Cada semana</button><button type="button" class="${BQ.modo === 'dia' ? 'on' : ''}" onclick="BQ.modo='dia';renderBloqueo()">Solo un día</button></div>
@@ -730,8 +752,8 @@ function viewHoy() {
   return `<div class="stack">
     ${demoBanner()}
     <div class="row between" style="align-items:flex-end">
-      <div class="col" style="gap:2px"><span class="eyebrow">${DIAS[(dd.getDay() + 6) % 7]}${d === todayStr() ? ' · hoy' : ''}</span><h1 style="font-size:32px">${dd.getDate()} ${MESES[dd.getMonth()]}</h1></div>
-      <div class="col" style="align-items:flex-end"><span class="big" style="font-size:22px">${hfmt(work)} h</span><span class="muted" style="font-size:12px">${timed.length} bloque${timed.length === 1 ? '' : 's'} ${loading ? '<span class="spin"></span>' : ''}</span></div>
+      <div class="col" style="gap:2px"><span class="eyebrow">${DIAS[(dd.getDay() + 6) % 7]}${d === todayStr() ? ' · hoy' : ''}</span><h1 style="font-size:40px">${dd.getDate()} ${MESES[dd.getMonth()]}</h1></div>
+      <div class="col" style="align-items:flex-end"><span class="big" style="font-size:25px">${hfmt(work)} h</span><span class="muted" style="font-size:12px">${timed.length} bloque${timed.length === 1 ? '' : 's'} ${loading ? '<span class="spin"></span>' : ''}</span></div>
     </div>
     <div class="row">
       <button class="iconbtn" aria-label="Semana anterior" onclick="S.day=addDays(S.day,-7);render()">${ICON.left}</button>
@@ -807,7 +829,7 @@ function sheetDetalle(id, start) {
   const e = findEvent(id, start); if (!e) return;
   const c = catOf(e.cat), dd = parseD(e.start);
   openSheet(`<div class="stack">
-    <h1 style="font-size:24px">${esc(e.title)}</h1>
+    <h1 style="font-size:30px">${esc(e.title)}</h1>
     <div class="col" style="gap:6px"><span class="eyebrow">Área</span><div class="chips" style="flex-wrap:wrap">${S.cats.map(k => `<button type="button" class="chip ${e.cat === k.id ? 'on' : ''}" style="${e.cat === k.id ? `background:${k.fg};color:#fff` : `background:${k.bg};color:${k.fg}`}" onclick="asignarArea('${esc(e.id)}','${e.start}','${k.id}')">${esc(k.nombre)}</button>`).join('')}</div>
       <label class="row" style="gap:8px;font-size:13px;color:var(--muted)"><input type="checkbox" id="arKwOn" checked style="width:18px;height:18px;accent-color:var(--dark)"> Usar también para eventos que contengan <input class="in" id="arKw" value="${esc(kwSugerida(e.title))}" style="height:34px;width:130px;padding:0 10px;background:var(--bg);font-size:13px"></label></div>
     ${e._tmp ? '' : `<div class="col" style="gap:6px"><span class="eyebrow">Actividad personal</span><div class="chips" style="flex-wrap:wrap">${actTipos().concat(e.act && !actTipos().some(t => t.n === e.act) ? [{ n: e.act, e: '📌' }] : []).map(t => `<button type="button" class="chip ${e.act === t.n ? 'on' : ''}" style="${e.act === t.n ? '' : 'background:var(--bg)'}" data-act="${esc(t.n)}" onclick="asignarAct('${esc(e.id)}',this.dataset.act)">${t.e || '📌'} ${esc(t.n)}</button>`).join('')}${e.act ? `<button type="button" class="chip" style="background:var(--bg)" onclick="asignarAct('${esc(e.id)}','')">✕ No es personal</button>` : ''}</div>
@@ -833,7 +855,7 @@ function sheetDetalle(id, start) {
 function sheetEditar(id, start) {
   const e = findEvent(id, start); if (!e) return;
   openSheet(`<form class="stack" onsubmit="guardarEdicion(event,'${esc(e.id)}','${esc(e.calId)}')">
-    <h1 style="font-size:24px">Editar evento</h1>
+    <h1 style="font-size:30px">Editar evento</h1>
     <label class="f">Título<input class="in" name="title" required value="${esc(e.title)}"></label>
     <label class="f">Día<input class="in" type="date" name="date" value="${e.start.slice(0, 10)}" required></label>
     <div class="grid2">
@@ -900,7 +922,7 @@ function sheetEvento(atH, tipo) {
   const now = new Date(); let h = now.getHours() + 1; if (h > 21) h = 9;
   const startV = atH != null ? pad(Math.floor(atH)) + ':' + pad(Math.round((atH % 1) * 60)) : pad(h) + ':00';
   openSheet(`<form class="stack" onsubmit="crearEvento(event)">
-    <div class="row between"><h1 style="font-size:24px">Nuevo evento</h1><button type="button" class="chip" style="background:var(--bg)" onclick="sheetBloqueo('', '${d}', ${atH != null ? atH : 'null'})">🚫 Sala ocupada</button></div>
+    <div class="row between"><h1 style="font-size:30px">Nuevo evento</h1><button type="button" class="chip" style="background:var(--bg)" onclick="sheetBloqueo('', '${d}', ${atH != null ? atH : 'null'})">🚫 Sala ocupada</button></div>
     <label class="f">Título<input class="in" name="title" placeholder="Ej. Readaptación · Marco (o elige cliente abajo)"></label>
     <div class="opt" id="tipoCita"><button type="button" class="on" data-v="ses" onclick="pickTipoCita(this)">Sesión / trabajo</button><button type="button" data-v="reu" onclick="pickTipoCita(this)">🤝 Reunión</button><button type="button" data-v="act" onclick="pickTipoCita(this)">🎾 Personal</button></div>
     <span class="muted" id="tipoHint" style="font-size:12px;display:none"></span>
@@ -1226,8 +1248,8 @@ function viewSemana() {
   return `<div class="stack">
     ${demoBanner()}
     <div class="row between" style="align-items:flex-end">
-      <div class="col" style="gap:2px"><span class="eyebrow">Semana ${wk}</span><h1 style="font-size:28px">${md.getDate()} ${MES_C[md.getMonth()]} – ${sd.getDate()} ${MES_C[sd.getMonth()]}</h1></div>
-      <div class="col" style="align-items:flex-end"><span class="big" style="font-size:22px">${hfmt(work)} h</span><span class="muted" style="font-size:12px">de trabajo ${S.loadingWeek[mon] ? '<span class="spin"></span>' : ''}</span></div>
+      <div class="col" style="gap:2px"><span class="eyebrow">Semana ${wk}</span><h1 style="font-size:35px">${md.getDate()} ${MES_C[md.getMonth()]} – ${sd.getDate()} ${MES_C[sd.getMonth()]}</h1></div>
+      <div class="col" style="align-items:flex-end"><span class="big" style="font-size:25px">${hfmt(work)} h</span><span class="muted" style="font-size:12px">de trabajo ${S.loadingWeek[mon] ? '<span class="spin"></span>' : ''}</span></div>
     </div>
     <div class="row">
       <button class="iconbtn" aria-label="Semana anterior" onclick="S.day=addDays(S.day,-7);render()">${ICON.left}</button>
@@ -1271,8 +1293,8 @@ function viewHoras() {
   return `<div class="stack">
     ${demoBanner()}
     <div class="row between" style="align-items:flex-end">
-      <div class="col" style="gap:2px"><span class="eyebrow">Resumen · semana ${wk}${mon === mondayOf(todayStr()) ? ' · esta' : ''}</span><h1 style="font-size:28px">${md.getDate()} ${MES_C[md.getMonth()]} – ${sd.getDate()} ${MES_C[sd.getMonth()]}</h1></div>
-      <div class="col" style="align-items:flex-end"><span class="big" style="font-size:22px">${hfmt(R.total)} h</span><span class="muted" style="font-size:12px">de trabajo ${S.loadingWeek[mon] ? '<span class="spin"></span>' : ''}</span></div>
+      <div class="col" style="gap:2px"><span class="eyebrow">Resumen · semana ${wk}${mon === mondayOf(todayStr()) ? ' · esta' : ''}</span><h1 style="font-size:35px">${md.getDate()} ${MES_C[md.getMonth()]} – ${sd.getDate()} ${MES_C[sd.getMonth()]}</h1></div>
+      <div class="col" style="align-items:flex-end"><span class="big" style="font-size:25px">${hfmt(R.total)} h</span><span class="muted" style="font-size:12px">de trabajo ${S.loadingWeek[mon] ? '<span class="spin"></span>' : ''}</span></div>
     </div>
     <div class="row">
       <button class="iconbtn" aria-label="Semana anterior" onclick="S.day=addDays(S.day,-7);render()">${ICON.left}</button>
@@ -1285,7 +1307,7 @@ function viewHoras() {
     <div class="card stack" style="gap:12px">
       <div class="row between"><b>Horas trabajadas por sector</b>${P ? `<span class="muted" style="font-size:12px">sem. anterior ${hfmt(P.total)} h${Math.abs(dif) >= 0.05 ? ` · <b style="color:${dif > 0 ? 'var(--ink)' : 'var(--muted)'}">${dif > 0 ? '+' : '−'}${hfmt(Math.abs(dif))} h</b>` : ''}</span>` : ''}</div>
       ${cats.length ? `<div class="catbar">${cats.map(c => `<span style="flex:${R.work[c.id]};background:${c.fg}"></span>`).join('')}</div>
-      <div class="col">${cats.map(c => { const h = R.work[c.id], ph = P ? (P.work[c.id] || 0) : null; return `<div class="li" style="padding:10px 0"><i style="width:10px;height:10px;border-radius:5px;background:${c.fg};flex:none"></i><span class="col grow" style="gap:1px"><b style="font-size:14px">${esc(c.nombre)}</b><span class="muted" style="font-size:12px">${R.n[c.id]} bloque${R.n[c.id] === 1 ? '' : 's'} · ${Math.round(h / R.total * 100)} %${ph != null ? ' · antes ' + hfmt(ph) + ' h' : ''}</span></span><b class="big" style="font-size:18px">${hfmt(h)} h</b></div>`; }).join('')}</div>
+      <div class="col">${cats.map(c => { const h = R.work[c.id], ph = P ? (P.work[c.id] || 0) : null; return `<div class="li" style="padding:10px 0"><i style="width:10px;height:10px;border-radius:5px;background:${c.fg};flex:none"></i><span class="col grow" style="gap:1px"><b style="font-size:14px">${esc(c.nombre)}</b><span class="muted" style="font-size:12px">${R.n[c.id]} bloque${R.n[c.id] === 1 ? '' : 's'} · ${Math.round(h / R.total * 100)} %${ph != null ? ' · antes ' + hfmt(ph) + ' h' : ''}</span></span><b class="big" style="font-size:21px">${hfmt(h)} h</b></div>`; }).join('')}</div>
       ${R.reu ? `<span class="muted" style="font-size:12px">🤝 De ellas, ${hfmt(R.reu)} h en reuniones (no se cobran).</span>` : ''}` : `<span class="muted" style="font-size:13px">No hay horas de trabajo esta semana.</span>`}
     </div>
     ${R.total ? `<div class="card stack" style="gap:8px">
@@ -1376,9 +1398,9 @@ function viewEfectivo() {
       ${facturado(i) ? '<span class="badge b-grey">Facturado</span>' : `<button type="button" class="badge ${va ? 'b-warn' : 'b-grey'}" style="border:0;cursor:pointer" onclick="setDestino('${i.id}',${!va},true)">${va ? 'A facturación' : 'Sin factura'}</button>`}
     </div>`; };
   return `<div class="stack">${demoBanner()}
-    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:28px" class="grow">Efectivo y Bizum</h1></div>
-    <div class="row between"><button class="iconbtn" aria-label="Mes anterior" onclick="S.month=monthAdd(S.month,-1);render()">${ICON.left}</button><h1 style="font-size:22px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()}</h1><button class="iconbtn" aria-label="Mes siguiente" onclick="S.month=monthAdd(S.month,1);render()">${ICON.right}</button></div>
-    <div class="hero"><span style="font-size:12px;color:var(--dmuted);font-weight:600">Cobrado sin factura en mano o Bizum</span><span class="big" style="font-size:40px">${eur(sumI(cob))}</span>
+    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:35px" class="grow">Efectivo y Bizum</h1></div>
+    <div class="row between"><button class="iconbtn" aria-label="Mes anterior" onclick="S.month=monthAdd(S.month,-1);render()">${ICON.left}</button><h1 style="font-size:28px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()}</h1><button class="iconbtn" aria-label="Mes siguiente" onclick="S.month=monthAdd(S.month,1);render()">${ICON.right}</button></div>
+    <div class="hero"><span style="font-size:12px;color:var(--dmuted);font-weight:600">Cobrado sin factura en mano o Bizum</span><span class="big" style="font-size:46px">${eur(sumI(cob))}</span>
       <div class="grid3"><div class="mini"><span>En mano</span><span style="color:#7FD1AE">${eur0(sumI(cob.filter(i => i.metodo !== 'bizum')))}</span></div><div class="mini"><span>Bizum</span><span style="color:#9FB4FF">${eur0(sumI(cob.filter(i => i.metodo === 'bizum')))}</span></div><div class="mini"><span>A facturación</span><span style="color:#F0B95B">${eur0(sumI(fact))}</span></div></div></div>
     ${deb.length ? `<span class="eyebrow">Sin cobrar</span><div class="card" style="padding:4px 14px">${deb.map(i => fila(i, true)).join('')}</div>` : ''}
     ${sesEfectivoHTML(ym, cob, fila)}
@@ -1449,7 +1471,7 @@ function areaDeLinea(l, i) { const t = String(l.tipo || '').trim().toLowerCase()
 function areaPorNombre(cid) { const c = clienteOf(cid), n = String(c.nombre || '').trim().toLowerCase(), al = String(aliasOf(c) || '').trim().toLowerCase(); if (!n) return ''; const k = S.cats.find(k => String(k.palabras_clave || '').split(',').map(x => x.trim().toLowerCase()).filter(x => x && !/^wc:/.test(x)).some(x => x === n || x === al)); return k ? k.id : ''; }
 function porArea(I) { const o = {}; I.forEach(i => lineasOf(i).forEach(l => { const a = areaDeLinea(l, i); const x = o[a] || (o[a] = { tot: 0, cob: 0, pen: 0, cli: {} }); x.tot += l.importe; if (cobrado(i)) x.cob += l.importe; else x.pen += l.importe; x.cli[i.cliente_id] = (x.cli[i.cliente_id] || 0) + l.importe; })); return o; }
 const areaNom = id => id === 'otro' ? 'Sin área' : catOf(id).nombre;
-const areaCol = id => id === 'otro' ? '#8D8A83' : areaMain(catOf(id));
+const areaCol = id => id === 'otro' ? '#767A81' : areaMain(catOf(id));
 function cardAreas(I, ym) {
   const pa = porArea(I), ks = Object.keys(pa).filter(k => pa[k].tot).sort((a, b) => pa[b].tot - pa[a].tot), tot = ks.reduce((s, k) => s + pa[k].tot, 0);
   return `<button class="card stack" style="gap:10px;border:0;text-align:left;width:100%" onclick="go('areas')">
@@ -1471,9 +1493,9 @@ function viewAreasFin() {
   const cur = vals[11], cl = Object.keys(cur.cli).map(id => ({ c: clienteOf(id), v: cur.cli[id] })).sort((x, y) => y.v - x.v);
   return `<div class="stack">
     ${demoBanner()}
-    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:26px" class="grow">Por área</h1>${eyeBtn()}</div>
+    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:32px" class="grow">Por área</h1>${eyeBtn()}</div>
     ${ids.length ? `<div class="chips" style="flex-wrap:wrap">${ids.map(k => `<button class="chip ${k === a ? 'on' : ''}" style="${k === a ? '' : `background:${areaCol(k)}26;color:var(--ink)`}" onclick="S.areaSel='${k}';render()"><i style="width:9px;height:9px;border-radius:5px;background:${areaCol(k)};display:inline-block;margin-right:6px"></i>${esc(areaNom(k))}</button>`).join('')}</div>` : ''}
-    ${a ? `<div class="hero" style="gap:8px"><span style="font-size:12px;color:var(--dmuted);font-weight:600">${esc(areaNom(a))} · ${MESES[parseD(ym + '-01').getMonth()]}</span><span class="big" style="font-size:36px">${eur0(cur.tot)}</span>
+    ${a ? `<div class="hero" style="gap:8px"><span style="font-size:12px;color:var(--dmuted);font-weight:600">${esc(areaNom(a))} · ${MESES[parseD(ym + '-01').getMonth()]}</span><span class="big" style="font-size:41px">${eur0(cur.tot)}</span>
       <div class="grid3"><div class="mini"><span>Cobrado</span><span style="color:#7FD1AE">${eur0(cur.cob)}</span></div><div class="mini"><span>Pendiente</span><span>${eur0(cur.pen)}</span></div><div class="mini"><span>Año ${yr}</span><span>${eur0(anual.tot)}</span></div></div></div>
     <div class="card stack" style="gap:6px"><b style="font-size:14px">Mes a mes</b>
       ${vals.map((v, i) => { const m = months[i], d = parseD(m + '-01'); return `<button class="row" style="gap:8px;border:0;background:none;padding:4px 0;text-align:left;width:100%;font-size:13px;${m === ym ? 'font-weight:800' : ''}" onclick="S.month='${m}';render()"><span style="width:58px;flex:none;text-transform:capitalize">${MES_C[d.getMonth()]} ${String(d.getFullYear()).slice(2)}</span><span class="grow" style="height:12px;background:var(--bg);border-radius:6px;overflow:hidden;display:flex"><i style="width:${v.cob / max * 100}%;background:${areaCol(a)}"></i><i style="width:${v.pen / max * 100}%;background:${areaCol(a)};opacity:.4"></i></span><b style="width:72px;text-align:right">${v.tot ? eur0(v.tot) : '—'}</b></button>`; }).reverse().join('')}
@@ -1487,7 +1509,7 @@ function viewAreasFin() {
 function sheetApuntar() {
   const op = (ico, t, d, on) => `<button class="card row" style="gap:12px;border:0;text-align:left;width:100%;background:var(--bg);padding:14px" onclick="${on}"><span style="font-size:24px;width:32px;text-align:center">${ico}</span><span class="col grow" style="gap:2px"><b style="font-size:15px">${t}</b><span class="muted" style="font-size:12px">${d}</span></span><span style="font-size:18px">›</span></button>`;
   const plan = tiposList().find(t => /planific/i.test(t)) || tiposList()[0];
-  openSheet(`<div class="stack" style="gap:10px"><h1 style="font-size:24px">¿Qué quieres apuntar?</h1>
+  openSheet(`<div class="stack" style="gap:10px"><h1 style="font-size:30px">¿Qué quieres apuntar?</h1>
     ${op('🎟️', 'Bono de sesiones', 'Un cliente compra un bono (4 sesiones). Pagado o pendiente.', "sheetElegirCli()")}
     ${op('🏋️', 'Sesión suelta', 'Un entrenamiento puntual que se paga aparte.', "sheetPuntual({})")}
     ${op('📋', 'Planificación online', 'Una planificación que has hecho para un atleta. Pagada o pendiente.', "sheetPlan()")}
@@ -1498,7 +1520,7 @@ function sheetApuntar() {
 }
 function sheetElegirCli() {
   const cs = [...S.fin.clientes].sort((a, b) => a.nombre.localeCompare(b.nombre));
-  openSheet(`<div class="stack"><h1 style="font-size:22px">Bono · ¿para quién?</h1>
+  openSheet(`<div class="stack"><h1 style="font-size:28px">Bono · ¿para quién?</h1>
     <div class="chips" style="flex-wrap:wrap">${cs.map(c => `<button class="chip" style="background:var(--bg)" onclick="sheetVenta('${c.id}',${num(metaOf(c.id).nbono) || 4})">${esc(c.nombre)}</button>`).join('')}</div>
     <button class="btn" style="background:var(--bg)" onclick="sheetCliente()">+ Cliente nuevo</button></div>`);
 }
@@ -1537,13 +1559,13 @@ function viewFacturas() {
   const porFac = ING().filter(porFacturar).length;
   return `<div class="stack">
     ${demoBanner()}
-    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:26px" class="grow">Facturas</h1>${eyeBtn()}</div>
+    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:32px" class="grow">Facturas</h1>${eyeBtn()}</div>
     <input class="in" id="facQ" type="search" placeholder="Buscar factura: cliente, nº, CIF…" value="${esc(S.facQ || '')}" oninput="facFiltrar(this.value)" autocomplete="off">
     <div class="grid2"><button class="btn primary" onclick="sheetFacturasMes()">+ Hacer facturas</button><button class="btn dark" onclick="FN=null;sheetFacturaNueva()">Factura a un cliente</button></div>
     ${porFac ? `<button class="card row between" style="border:0;text-align:left;width:100%;background:var(--warnbg)" onclick="sheetFacturasMes()"><span style="color:var(--warn);font-weight:700;font-size:13px">${porFac} cobros sin factura · facturar</span><span>›</span></button>` : ''}
     <div class="card" id="facList" style="padding:4px 14px">${facRows(D)}</div>
     ${D.yrs.length > 1 ? `<div class="opt">${D.yrs.map(v => `<button class="${v === y ? 'on' : ''}" onclick="S.facYr='${v}';S.facQ='';render()">${v}</button>`).join('')}</div>` : ''}
-    <div class="hero" style="gap:8px"><span style="font-size:12px;color:var(--dmuted);font-weight:600">Facturado en ${y} · ${D.year.length} facturas</span><span class="big" style="font-size:34px">${eur0(tot)}</span>
+    <div class="hero" style="gap:8px"><span style="font-size:12px;color:var(--dmuted);font-weight:600">Facturado en ${y} · ${D.year.length} facturas</span><span class="big" style="font-size:39px">${eur0(tot)}</span>
       <div class="grid2"><div class="mini"><span>Cobrado</span><span style="color:#7FD1AE">${eur0(cob)}</span></div><div class="mini"><span>Pendiente de cobro</span><span>${eur0(tot - cob)}</span></div></div></div>
   </div>`;
 }
@@ -1559,7 +1581,7 @@ let EF = null;
 function sheetEnviarFac(id) {
   const i = ING().find(x => x.id === id), f = fdOf(i), c = clienteOf(i.cliente_id), cfg = S.fin.config || {};
   EF = { id, email: (f.cliente && f.cliente.email) || c.email || '', msg: 'Hola,\n\nTe adjunto la factura ' + (f.numero || i.num_factura) + ' por importe de ' + eurRaw(num(f.total) || num(i.importe)) + '.' + (pagoTexto(f.pago, cfg) ? '\n\n' + pagoTexto(f.pago, cfg) : '') + '\n\nUn saludo,\n' + (cfg.emisor_nombre || '') };
-  openSheet(`<form class="stack" onsubmit="enviarFac(event)"><h1 style="font-size:22px">Enviar factura ${esc(f.numero || i.num_factura)}</h1>
+  openSheet(`<form class="stack" onsubmit="enviarFac(event)"><h1 style="font-size:28px">Enviar factura ${esc(f.numero || i.num_factura)}</h1>
     <label class="f">Email del cliente<input class="in" type="email" required value="${esc(EF.email)}" oninput="EF.email=this.value" placeholder="cliente@email.com"></label>
     <label class="f">Mensaje<textarea class="in" style="min-height:150px" oninput="EF.msg=this.value">${esc(EF.msg)}</textarea></label>
     <span class="muted" style="font-size:12px">Se envía desde tu Gmail con el PDF adjunto.${f.enviada ? ' Ya se envió el ' + fmtLong(f.enviada) + (f.enviada_a ? ' a ' + esc(f.enviada_a) : '') + '.' : ''}</span>
@@ -1595,13 +1617,13 @@ function viewResumen() {
     ${demoBanner()}
     <div class="row between">
       <button class="iconbtn" aria-label="Mes anterior" onclick="S.month=monthAdd(S.month,-1);render()">${ICON.left}</button>
-      <h1 style="font-size:24px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()} ${S.loadingFin ? '<span class="spin"></span>' : ''}</h1>
+      <h1 style="font-size:30px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()} ${S.loadingFin ? '<span class="spin"></span>' : ''}</h1>
       <button class="iconbtn" aria-label="Mes siguiente" onclick="S.month=monthAdd(S.month,1);render()">${ICON.right}</button>
     </div>
     <div class="hero">
       <div class="row between" style="margin-bottom:-6px"><span></span>${eyeBtn(true)}</div>
       <div class="row between" style="align-items:flex-end">
-        <div class="col"><span class="row" style="gap:6px;font-size:12px;color:var(--dmuted);font-weight:600">Cobrado este mes (dinero real)</span><span class="big" style="font-size:40px">${eur0(st.cobrado)}</span></div>
+        <div class="col"><span class="row" style="gap:6px;font-size:12px;color:var(--dmuted);font-weight:600">Cobrado este mes (dinero real)</span><span class="big" style="font-size:46px">${eur0(st.cobrado)}</span></div>
       </div>
       <div class="grid2">
         <button class="mini" style="border:0;color:#fff;text-align:left" onclick="go('gastos')"><span>Gastos</span><span>${eur0(st.gastos)}</span></button>
@@ -1671,7 +1693,7 @@ function viewIngresos() {
   const pend = all.filter(debe), sinFac = all.filter(porFacturar);
   return `<div class="stack">
     ${demoBanner()}
-    <div class="row between" style="align-items:flex-end"><h1 style="font-size:30px" class="row">Ingresos ${eyeBtn()}</h1><button class="chip" style="background:var(--dark);color:#fff" onclick="sheetPuntual({})">+ Entreno puntual</button><span class="muted" style="font-size:13px">${list.length} · ${eur0(sumP(list))} ${S.loadingFin ? '<span class="spin"></span>' : ''}</span></div>
+    <div class="row between" style="align-items:flex-end"><h1 style="font-size:38px" class="row">Ingresos ${eyeBtn()}</h1><button class="chip" style="background:var(--dark);color:#fff" onclick="sheetPuntual({})">+ Entreno puntual</button><span class="muted" style="font-size:13px">${list.length} · ${eur0(sumP(list))} ${S.loadingFin ? '<span class="spin"></span>' : ''}</span></div>
     <div class="grid2">
       <div class="stat" style="background:var(--warnbg)"><span style="color:var(--warn)">Te deben</span><span>${eur0(sumI(pend))}</span></div>
       <div class="stat" style="background:#DCE1F6"><span style="color:var(--accent)">Sin facturar</span><span>${eur0(sumI(sinFac))}</span></div>
@@ -1707,8 +1729,8 @@ function sheetVerIngreso(id) {
   const c = clienteOf(i.cliente_id);
   openSheet(`<div class="stack">
     <div class="row" style="gap:6px"><span class="badge ${cobrado(i) ? 'b-ok' : 'b-warn'}">${cobrado(i) ? 'Cobrado' + (i.metodo ? ' · ' + metNom(i.metodo) : '') + (i.fecha_cobro ? ' · ' + fmtLong(i.fecha_cobro) : '') : 'Pendiente de cobro'}</span><span class="badge ${facturado(i) || noFacturar(i) ? 'b-grey' : ''}" style="${facturado(i) || noFacturar(i) ? '' : 'background:#DCE1F6;color:var(--accent)'}">${facturado(i) ? 'Facturado' + (i.num_factura ? ' · ' + esc(i.num_factura) : '') : noFacturar(i) ? 'Sin factura' : 'Por facturar'}</span></div>
-    <h1 style="font-size:24px">${esc(c.nombre)}</h1>
-    <div class="row between" style="align-items:flex-end"><span class="muted" style="white-space:pre-line">${esc(i.concepto || '')}<br>${fmtLong(i.fecha)}</span><span class="big" style="font-size:34px">${eur(num(i.importe))}</span></div>
+    <h1 style="font-size:30px">${esc(c.nombre)}</h1>
+    <div class="row between" style="align-items:flex-end"><span class="muted" style="white-space:pre-line">${esc(i.concepto || '')}<br>${fmtLong(i.fecha)}</span><span class="big" style="font-size:39px">${eur(num(i.importe))}</span></div>
     <div class="col" style="gap:6px;background:var(--bg);border-radius:14px;padding:10px 12px">${lineasOf(i).map(l => `<div class="row" style="font-size:13px;gap:8px"><i style="width:9px;height:9px;border-radius:5px;background:${tipoColor(l.tipo)};flex:none"></i><span class="grow">${esc(tipoName(l.tipo))}${l.detalle ? `<span class="muted"> · ${esc(l.detalle)}</span>` : ''}</span><b>${eur(l.importe)}</b></div>`).join('')}</div>
     ${(() => { const ff = fechaFacturaDe(i); if (!ff || !i.fecha || ff.slice(0, 7) === i.fecha.slice(0, 7)) return ''; const mn = f => MESES[+f.slice(5, 7) - 1] + ' ' + f.slice(0, 4);
       return `<div class="card stack" style="gap:8px;background:var(--warnbg)"><span style="font-size:13px;color:var(--warn);font-weight:600">La factura es del ${esc(fmtLong(ff))}, pero este cobro cuenta en ${mn(i.fecha)}.</span><button class="btn dark" style="height:44px" onclick="moverCobroAFactura('${i.id}')">Pasar el cobro a ${mn(ff)}</button></div>`; })()}
@@ -1745,8 +1767,8 @@ function sheetCobro(id, ids) { const i = ING().find(x => x.id === id); CB = { id
 function metodoHabitual(cid) { if (claseOf(clienteOf(cid)) === 'efectivo') return metaOf(cid).metodo === 'bizum' ? 'bizum' : 'efectivo'; const l = ING().filter(x => x.cliente_id === cid && x.metodo).sort((a, b) => (b.fecha_cobro || b.fecha || '').localeCompare(a.fecha_cobro || a.fecha || ''))[0]; return l ? l.metodo : ''; }
 function renderCobro() {
   const i = ING().find(x => x.id === CB.id), c = clienteOf(i.cliente_id);
-  openSheet(`<div class="stack"><h1 style="font-size:22px">Cobro · ${esc(c.nombre)}</h1>
-    <span class="big" style="font-size:30px">${eur(num(i.importe))}</span>
+  openSheet(`<div class="stack"><h1 style="font-size:28px">Cobro · ${esc(c.nombre)}</h1>
+    <span class="big" style="font-size:34px">${eur(num(i.importe))}</span>
     <div class="col" style="gap:6px"><span class="eyebrow">¿Cómo te ha pagado?</span>${metChips(CB.metodo, 'setCbM')}${CB.metodo === 'efectivo' || CB.metodo === 'bizum' ? '<span class="muted" style="font-size:12px">Lo cobrado en mano o por Bizum queda sin factura. Si quieres facturarlo, luego pulsa «Mandar a facturación».</span>' : ''}</div>
     <label class="f">Fecha del cobro<input class="in" type="date" value="${CB.fecha}" onchange="CB.fecha=this.value" style="background:var(--bg)"></label>
     <button class="btn primary" onclick="guardarCobro()">Apuntar cobro</button></div>`);
@@ -1802,12 +1824,12 @@ function viewPlanes(t) {
       <div class="chips grow">${tiposList().map(x => `<button class="chip ${x === t ? 'on' : ''}" style="${x === t ? '' : `background:${tipoColor(x)}1A;color:${tipoColor(x)}`}" onclick="S.tipoSel='${esc(x).replace(/'/g, '')}';render()">${esc(x)}</button>`).join('')}</div></div>
     <div class="row between">
       <button class="iconbtn" aria-label="Mes anterior" onclick="S.month=monthAdd(S.month,-1);render()">${ICON.left}</button>
-      <h1 style="font-size:22px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()}</h1>
+      <h1 style="font-size:28px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()}</h1>
       <button class="iconbtn" aria-label="Mes siguiente" onclick="S.month=monthAdd(S.month,1);render()">${ICON.right}</button>
     </div>
     <div class="hero" style="background:${col}">
       <span style="font-size:13px;font-weight:700;color:#ffffffcc">Planificaciones online</span>
-      <span class="big" style="font-size:42px">${P.length} <span style="font-size:16px;font-weight:600">${P.length === 1 ? 'planificación' : 'planificaciones'}</span></span>
+      <span class="big" style="font-size:48px">${P.length} <span style="font-size:16px;font-weight:600">${P.length === 1 ? 'planificación' : 'planificaciones'}</span></span>
       <div class="row" style="gap:8px;flex-wrap:wrap;font-size:13px;color:#ffffffdd"><span>${pag.length} pagada${pag.length === 1 ? '' : 's'} · ${eur0(sumI(pag))}</span>${pen.length ? `<span>·</span><span><b>${pen.length} sin pagar · ${eur0(sumI(pen))}</b></span>` : ''}</div>
     </div>
     <button class="btn primary" onclick="sheetPlan()">+ Nueva planificación</button>
@@ -1827,7 +1849,7 @@ function sheetPlan(cid) {
 function renderPlan() {
   const t = tipoPlan(), c = PL.cid ? clienteOf(PL.cid) : null;
   openSheet(`<form class="stack" onsubmit="guardarPlan(event)">
-    <h1 style="font-size:22px">Nueva planificación online</h1>
+    <h1 style="font-size:28px">Nueva planificación online</h1>
     ${c ? `<div class="row between" style="background:var(--bg);border-radius:14px;padding:8px 12px"><b>${esc(c.nombre)}</b><button type="button" class="chip" style="background:var(--card)" onclick="PL.cid='';renderPlan()">Cambiar</button></div>`
       : `<div class="col" style="gap:6px"><span class="eyebrow">Atleta</span><div class="col" id="clipick" style="gap:6px">${cliLista([], [...S.fin.clientes].sort((a, b) => String(a.nombre).localeCompare(String(b.nombre))))}</div><div id="cliInfo"></div></div>`}
     <div class="grid2"><label class="f">Precio (€)<input class="in" inputmode="decimal" value="${esc(PL.imp)}" oninput="PL.imp=this.value" style="font-weight:800;font-size:18px"></label><label class="f">Fecha<input class="in" type="date" value="${PL.fecha}" onchange="PL.fecha=this.value"></label></div>
@@ -1883,12 +1905,12 @@ function viewConcepto() {
       <div class="chips grow">${tiposList().map(x => `<button class="chip ${x === t ? 'on' : ''}" style="${x === t ? '' : `background:${tipoColor(x)}1A;color:${tipoColor(x)}`}" onclick="S.tipoSel='${esc(x).replace(/'/g, '')}';render()">${esc(x)}</button>`).join('')}</div></div>
     <div class="row between">
       <button class="iconbtn" aria-label="Mes anterior" onclick="S.month=monthAdd(S.month,-1);render()">${ICON.left}</button>
-      <h1 style="font-size:22px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()}</h1>
+      <h1 style="font-size:28px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()}</h1>
       <button class="iconbtn" aria-label="Mes siguiente" onclick="S.month=monthAdd(S.month,1);render()">${ICON.right}</button>
     </div>
     <div class="hero" style="background:${col}">
       <span style="font-size:13px;font-weight:700;color:#ffffffcc">${esc(t)}</span>
-      <span class="big" style="font-size:42px">${eur0(total)}</span>
+      <span class="big" style="font-size:48px">${eur0(total)}</span>
       <div class="row" style="gap:8px;flex-wrap:wrap;font-size:13px;color:#ffffffdd"><span>${rows.length} atleta${rows.length === 1 ? '' : 's'}</span><span>·</span><span>${pend ? 'te deben ' + eur0(pend) : 'todo cobrado'}</span><span>·</span><span>${yr}: ${eur0(anual)}</span></div>
     </div>
     <div class="grid2"><button class="btn primary" onclick="sheetAtleta()">+ Añadir atleta</button><button class="btn dark" onclick="sheetLote()">Apuntar el mes${faltan.length ? ' · faltan ' + faltan.length : ''}</button></div>
@@ -1922,7 +1944,7 @@ function renderAtleta() {
   const t = S.tipoSel || tiposList()[0];
   const cs = [...S.fin.clientes].sort((a, b) => a.nombre.localeCompare(b.nombre));
   openSheet(`<form class="stack" onsubmit="guardarAtleta(event)">
-    <h1 style="font-size:22px">Añadir a ${esc(t)}</h1>
+    <h1 style="font-size:28px">Añadir a ${esc(t)}</h1>
     <label class="f">Atleta nuevo<input class="in" id="qaNuevo" value="${esc(QA.nuevo)}" placeholder="Nombre y apellido" oninput="QA.nuevo=this.value;if(this.value){QA.cid='';document.querySelectorAll('#qaList .chip.on').forEach(b=>{b.classList.remove('on');b.style.background='var(--bg)'})}"></label>
     ${cs.length ? `<div class="col" style="gap:8px"><span class="eyebrow">o uno que ya tienes</span><div class="chips" id="qaList" style="flex-wrap:wrap">${cs.map(c => `<button type="button" class="chip ${QA.cid === c.id ? 'on' : ''}" style="${QA.cid === c.id ? '' : 'background:var(--bg)'}" onclick="QA.cid='${c.id}';QA.nuevo='';if(!QA.imp)QA.imp=String(lastPart('${c.id}','${esc(t).replace(/'/g, '')}')||num(clienteOf('${c.id}').tarifa)||'');renderAtleta()">${esc(c.nombre)}</button>`).join('')}</div></div>` : ''}
     <label class="f">Importe al mes (€)<input class="in" inputmode="decimal" required value="${esc(QA.imp)}" style="height:56px;font-family:var(--display);font-size:26px;font-weight:800" oninput="QA.imp=this.value"></label>
@@ -1963,7 +1985,7 @@ function renderLote() {
   const t = S.tipoSel || tiposList()[0];
   const tot = LOTE.filter(x => x.on).reduce((s, x) => s + num(x.imp), 0);
   openSheet(`<div class="stack">
-    <div class="row between"><h1 style="font-size:22px">${esc(t)}</h1><span class="muted" style="font-size:13px;text-transform:capitalize">${MESES[parseD(S.month + '-01').getMonth()]}</span></div>
+    <div class="row between"><h1 style="font-size:28px">${esc(t)}</h1><span class="muted" style="font-size:13px;text-transform:capitalize">${MESES[parseD(S.month + '-01').getMonth()]}</span></div>
     <span class="muted" style="font-size:13px">Marca los atletas que planificas este mes y revisa el importe. Se apuntan como <b>pendientes de cobro</b>.</span>
     ${LOTE.length ? `<div class="col" style="gap:8px">${LOTE.map((x, k) => `<div class="row" style="gap:10px;background:var(--bg);border-radius:14px;padding:6px 10px">
       <input type="checkbox" id="lt${k}" ${x.on ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--dark);flex:none" onchange="LOTE[${k}].on=this.checked;updLote()">
@@ -1971,7 +1993,7 @@ function renderLote() {
       <input class="in" aria-label="Importe de ${esc(x.nombre)}" inputmode="decimal" value="${esc(x.imp)}" placeholder="€" style="width:100px;background:var(--card);font-weight:700;text-align:right" oninput="LOTE[${k}].imp=this.value;updLote()">
     </div>`).join('')}</div>` : `<div class="empty">Todos tus clientes ya están apuntados este mes.</div>`}
     <div class="row" style="gap:8px"><input class="in" id="ltNuevo" placeholder="Atleta nuevo" style="background:var(--bg)"><input class="in" id="ltImp" inputmode="decimal" placeholder="€" style="width:90px;background:var(--bg);text-align:right"><button type="button" class="iconbtn" aria-label="Añadir atleta a la lista" style="background:var(--dark)" onclick="loteNuevo()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
-    <div class="totals"><div class="row between"><b>Total ${esc(t)}</b><span class="big" style="font-size:28px" id="loteTot">${eur(tot)}</span></div></div>
+    <div class="totals"><div class="row between"><b>Total ${esc(t)}</b><span class="big" style="font-size:32px" id="loteTot">${eur(tot)}</span></div></div>
     <button class="btn primary" id="loteBtn" onclick="guardarLote()">Apuntar ${LOTE.filter(x => x.on && num(x.imp)).length} atleta${LOTE.filter(x => x.on && num(x.imp)).length === 1 ? '' : 's'}</button>
   </div>`);
 }
@@ -2019,12 +2041,12 @@ function sheetIngreso(id) {
 function renderIngresoSheet() {
   const yn = (field, a, b) => `<div class="opt"><button type="button" class="${FF[field] === 'si' ? 'on' : ''}" onclick="FF.${field}='si';renderIngresoSheet()">${a}</button><button type="button" class="${FF[field] !== 'si' ? 'on' : ''}" onclick="FF.${field}='no';renderIngresoSheet()">${b}</button></div>`;
   openSheet(`<form class="stack" onsubmit="guardarIngreso(event)">
-    <h1 style="font-size:24px">${FF.id ? 'Editar ingreso' : 'Nuevo ingreso'}</h1>
+    <h1 style="font-size:30px">${FF.id ? 'Editar ingreso' : 'Nuevo ingreso'}</h1>
     <div class="col" style="gap:8px"><span class="eyebrow">¿Quién te paga?</span>
       <div class="chips" style="flex-wrap:wrap">${S.fin.clientes.map(c => `<button type="button" class="chip ${FF.cliente_id === c.id ? 'on' : ''}" style="${FF.cliente_id === c.id ? '' : 'background:var(--bg)'}" onclick="pickCliente('${c.id}')">${esc(c.nombre)}</button>`).join('')}
       <button type="button" class="chip" style="background:var(--bg)" onclick="sheetCliente(null,true)">+ Cliente</button></div>
     </div>
-    <div class="col" style="gap:8px"><div class="row between"><span class="eyebrow">¿Por qué concepto?</span><span class="big" style="font-size:24px" id="ffTot">${eurRaw(linTotal())}</span></div>
+    <div class="col" style="gap:8px"><div class="row between"><span class="eyebrow">¿Por qué concepto?</span><span class="big" style="font-size:28px" id="ffTot">${eurRaw(linTotal())}</span></div>
       ${FF._lin.map((l, k) => `<div class="col" style="gap:8px;background:var(--bg);border-radius:16px;padding:10px">
         <div class="chips" style="flex-wrap:wrap">${tiposList().map(t => `<button type="button" class="chip ${l.tipo === t ? 'on' : ''}" style="height:32px;padding:0 10px;font-size:12px;${l.tipo === t ? '' : `background:${tipoColor(t)}1A;color:${tipoColor(t)}`}" onclick="FF._lin[${k}].tipo='${esc(t).replace(/'/g, '')}';FF._touched=true;renderIngresoSheet()">${esc(t)}</button>`).join('')}</div>
         <div class="row" style="gap:8px">
@@ -2105,11 +2127,11 @@ function viewGastos() {
     ${demoBanner()}
     <div class="row between">
       <button class="iconbtn" aria-label="Mes anterior" onclick="S.month=monthAdd(S.month,-1);render()">${ICON.left}</button>
-      <h1 style="font-size:24px;text-transform:capitalize">Gastos · ${MES_C[md.getMonth()]} ${md.getFullYear()}</h1>
+      <h1 style="font-size:30px;text-transform:capitalize">Gastos · ${MES_C[md.getMonth()]} ${md.getFullYear()}</h1>
       <button class="iconbtn" aria-label="Mes siguiente" onclick="S.month=monthAdd(S.month,1);render()">${ICON.right}</button>
     </div>
     ${tabs}
-    <div class="hero" style="gap:10px"><div class="col"><span style="font-size:12px;color:var(--dmuted);font-weight:600">Deducible este mes</span><span class="big" style="font-size:36px">${eur(dc.tot)}</span></div>
+    <div class="hero" style="gap:10px"><div class="col"><span style="font-size:12px;color:var(--dmuted);font-weight:600">Deducible este mes</span><span class="big" style="font-size:41px">${eur(dc.tot)}</span></div>
       <div class="grid2"><div class="mini"><span>Base (sin IVA)</span><span>${eur(dc.base)}</span></div><div class="mini"><span>IVA soportado</span><span>${eur(dc.iva)}</span></div></div>
       <span style="font-size:12px;color:var(--dmuted)">Trimestre T${q + 1}: <b style="color:#fff">${eur(dq.tot)}</b> · base ${eur(dq.base)} · IVA ${eur(dq.iva)}</span></div>
     ${D.some(g => !g.adjunto_url) ? `<span class="badge b-warn" style="align-self:flex-start">${D.filter(g => !g.adjunto_url).length} deducibles sin justificante</span>` : ''}
@@ -2121,11 +2143,11 @@ function viewGastos() {
     ${demoBanner()}
     <div class="row between">
       <button class="iconbtn" aria-label="Mes anterior" onclick="S.month=monthAdd(S.month,-1);render()">${ICON.left}</button>
-      <h1 style="font-size:24px;text-transform:capitalize">Gastos · ${MES_C[md.getMonth()]} ${md.getFullYear()}</h1>
+      <h1 style="font-size:30px;text-transform:capitalize">Gastos · ${MES_C[md.getMonth()]} ${md.getFullYear()}</h1>
       <button class="iconbtn" aria-label="Mes siguiente" onclick="S.month=monthAdd(S.month,1);render()">${ICON.right}</button>
     </div>
     ${tabs}
-    <div class="hero" style="gap:6px"><span style="font-size:12px;color:var(--dmuted);font-weight:600">Total gastado</span><span class="big" style="font-size:36px">${eur(tot)}</span>
+    <div class="hero" style="gap:6px"><span style="font-size:12px;color:var(--dmuted);font-weight:600">Total gastado</span><span class="big" style="font-size:41px">${eur(tot)}</span>
       <div class="legend" style="color:#C9CBD1">${Object.keys(byCat).map(k => `<span>${esc(k)} <b style="color:#fff">${eur0(byCat[k])}</b></span>`).join('')}</div></div>
     <div class="grid2"><button class="btn dark" onclick="sheetGasto()">+ Añadir gasto</button><button class="btn primary" onclick="sheetGasto(null, true)">Foto de ticket</button></div>
     <div class="card" style="padding:4px 14px">${G.length ? G.map(fila).join('') : `<div class="empty">Sin gastos este mes.</div>`}</div>
@@ -2142,7 +2164,7 @@ function sheetGasto(id, abrirCamara) {
 function renderGasto() {
   const ivaOpts = [21, 10, 4, 0];
   openSheet(`<form class="stack" onsubmit="guardarGasto(event)">
-    <h1 style="font-size:24px">${GG.id ? 'Editar gasto' : 'Nuevo gasto'}</h1>
+    <h1 style="font-size:30px">${GG.id ? 'Editar gasto' : 'Nuevo gasto'}</h1>
     <div class="col" style="gap:8px"><span class="eyebrow">Ticket o factura</span>
       ${GG._file ? `<div class="row" style="gap:10px;background:var(--bg);border-radius:14px;padding:8px">${GG._file.mime.startsWith('image') ? `<img src="${GG._file.b64}" alt="Ticket" style="width:64px;height:64px;object-fit:cover;border-radius:10px">` : '<span class="av" style="background:var(--card)">PDF</span>'}<span class="grow" style="font-size:13px">${esc(GG._file.nombre)}<br><span class="muted">${Math.round(GG._file.size / 1024)} KB · se subirá al guardar</span></span><button type="button" class="chip" style="background:var(--card)" onclick="GG._file=null;renderGasto()">Quitar</button></div>`
         : GG.adjunto_url ? `<a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);background:var(--bg)" href="${esc(GG.adjunto_url)}" target="_blank" rel="noopener">Ver justificante guardado</a>` : ''}
@@ -2226,7 +2248,7 @@ function viewClientes() {
   const list = [...S.fin.clientes].sort((a, b) => tot(b.id) - tot(a.id));
   return `<div class="stack">
     ${demoBanner()}
-    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:28px" class="grow">Clientes</h1></div>
+    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:35px" class="grow">Clientes</h1></div>
     <div class="grid2"><button class="btn dark" onclick="sheetCliente()">+ Nuevo cliente</button><button class="btn primary" onclick="go('bonos')">Bonos</button></div>
     <span class="muted" style="font-size:12px">Toca un cliente para ver su ficha, sus bonos y las sesiones que le quedan.</span>
     <div class="card" style="padding:4px 14px">${list.length ? list.map(c => `<button class="li" onclick="sheetFicha('${c.id}')"><span class="av" style="background:${c.color || '#6B6E75'}22;color:${c.color || '#6B6E75'}">${esc(initials(c.nombre))}</span><span class="col grow" style="gap:1px"><b style="font-size:14px">${esc(c.nombre)}</b><span class="muted" style="font-size:12px">${bonoTag(c.id) || (contratoOf(c.id) ? contratoTxt(contratoOf(c.id)) + ' = ' + eur(contratoOf(c.id).total) : c.tarifa ? 'Habitual ' + eur(num(c.tarifa)) : 'Sin importe habitual')}${pend(c.id) ? ' · <span style="color:var(--warn);font-weight:700">debe ' + eur0(pend(c.id)) + '</span>' : ''}</span></span><span class="col" style="align-items:flex-end"><b>${eur0(tot(c.id))}</b><span class="muted" style="font-size:11px">en ${yr}</span></span></button>`).join('') : `<div class="empty">Aún no tienes clientes.</div>`}</div>
@@ -2253,7 +2275,7 @@ function ccClase(k) { CC.factura = k === 'efectivo' ? 'no' : 'si'; CC.tipo_fisca
 function renderClienteSheet() {
   S._fichaId = null;
   openSheet(`<form class="stack" onsubmit="guardarCliente(event)">
-    <h1 style="font-size:24px">${CC.id ? 'Editar cliente' : 'Nuevo cliente'}</h1>
+    <h1 style="font-size:30px">${CC.id ? 'Editar cliente' : 'Nuevo cliente'}</h1>
     <label class="f">Nombre<input class="in" required value="${esc(CC.nombre)}" oninput="CC.nombre=this.value"></label>
     <label class="f">Cómo aparece en la agenda<input class="in" value="${esc(CC._alias)}" oninput="CC._alias=this.value" placeholder="${esc(CC.nombre || 'Ej. Rafa')} (si en tus eventos lo escribes distinto)"></label>
     <div class="stack" style="gap:8px;border:1.5px solid var(--line);border-radius:18px;padding:12px">
@@ -2328,7 +2350,7 @@ function sheetUnirCliente(keep) {
   const k = clienteOf(keep);
   const L = S.fin.clientes.filter(c => c.id !== keep).sort((a, b) => String(a.nombre).localeCompare(String(b.nombre)));
   openSheet(`<div class="stack">
-    <h1 style="font-size:24px">Unir clientes</h1>
+    <h1 style="font-size:30px">Unir clientes</h1>
     <div class="card" style="background:var(--bg)"><span class="eyebrow">Te quedas con</span><br><b style="font-size:16px">${esc(k.nombre)}</b><br><span class="muted" style="font-size:13px">${k.nif ? 'CIF/NIF ' + esc(k.nif) : 'Sin CIF'}</span></div>
     <span class="muted" style="font-size:13px">Elige el cliente <b>duplicado</b>, el que se va a borrar. Sus cobros pasarán a «${esc(k.nombre)}».</span>
     <div class="card" style="padding:4px 14px;background:var(--bg)">${L.map(c => { const n = ING().filter(i => i.cliente_id === c.id).length;
@@ -2382,7 +2404,7 @@ function exportCSV() {
 function viewAjustes() {
   const c = S.cfg, cfg = (S.fin && S.fin.config) || {};
   return `<div class="stack">
-    <h1 style="font-size:30px">Ajustes</h1>
+    <h1 style="font-size:38px">Ajustes</h1>
     <div class="card stack">
       <b>Conexión</b>
       <div class="opt"><button class="${isDemo() ? 'on' : ''}" onclick="setDemo(true)" style="background:${isDemo() ? '' : 'var(--bg)'}">Demo</button><button class="${!isDemo() ? 'on' : ''}" onclick="setDemo(false)" style="background:${!isDemo() ? '' : 'var(--bg)'}">Mis datos</button></div>
@@ -2509,7 +2531,7 @@ async function copiarWidget() {
     toast('Código copiado ✓ Pégalo en Scriptable');
   } catch (e) {
     const code = await p;
-    openSheet(`<div class="stack"><h1 style="font-size:22px">Código del widget</h1><span class="muted" style="font-size:13px">Mantén pulsado dentro del recuadro → Seleccionar todo → Copiar, y pégalo en Scriptable.</span><textarea class="in" readonly style="min-height:320px;font-family:ui-monospace,monospace;font-size:11px;background:var(--bg)">${esc(code)}</textarea></div>`);
+    openSheet(`<div class="stack"><h1 style="font-size:28px">Código del widget</h1><span class="muted" style="font-size:13px">Mantén pulsado dentro del recuadro → Seleccionar todo → Copiar, y pégalo en Scriptable.</span><textarea class="in" readonly style="min-height:320px;font-family:ui-monospace,monospace;font-size:11px;background:var(--bg)">${esc(code)}</textarea></div>`);
   }
 }
 
@@ -2552,7 +2574,7 @@ function sheetFacturaNueva() {
   const c = FN.cid ? clienteOf(FN.cid) : null, k = c ? claseOf(c) : '';
   const opt = kl => { const g = L.filter(x => claseOf(x) === kl); return g.length ? `<optgroup label="${esc(claseNom(kl))}">${g.map(x => `<option value="${esc(x.id)}" ${x.id === FN.cid ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('')}</optgroup>` : ''; };
   openSheet(`<form class="stack" onsubmit="crearFacturaNueva(event)">
-    <h1 style="font-size:24px">Factura a un cliente</h1>
+    <h1 style="font-size:30px">Factura a un cliente</h1>
     ${L.length ? `<label class="f">Cliente<select class="in" onchange="fnPick(this.value)" style="appearance:auto;-webkit-appearance:menulist"><option value="" ${FN.cid ? '' : 'selected'}>Elige un cliente…</option>${['empresa', 'particular', 'efectivo'].map(opt).join('')}</select></label>` : '<div class="empty" style="padding:10px">Aún no tienes clientes. Añade el primero y vuelve aquí.</div>'}
     <button type="button" class="btn" style="background:var(--bg);height:42px" onclick="FN=null;sheetCliente()">+ Nuevo cliente</button>
     <datalist id="fnSug">${[...tiposList(), ...CONCEPTOS_SUG].filter((x, i, a) => a.indexOf(x) === i).map(x => `<option value="${esc(x)}">`).join('')}</datalist>
@@ -2560,7 +2582,7 @@ function sheetFacturaNueva() {
       <div class="row" style="gap:8px"><input class="in" list="fnSug" aria-label="Concepto" value="${esc(l.c)}" placeholder="Ej. Valoración, Entrenamientos, Planificación" oninput="FN.lineas[${j}].c=this.value" style="background:var(--card)">${FN.lineas.length > 1 ? `<button type="button" aria-label="Quitar concepto" onclick="fnDel(${j})" style="flex:none;width:36px;height:44px;border:0;border-radius:12px;background:var(--card);color:var(--bad);font-size:20px;font-weight:700">×</button>` : ''}</div>
       <div class="row" style="gap:8px;align-items:flex-end"><label class="f" style="width:78px;flex:none">Cantidad<input class="in" inputmode="decimal" value="${esc(l.q)}" oninput="FN.lineas[${j}].q=this.value;fnUpd(${j})" style="background:var(--card)"></label><label class="f grow">Precio unidad (€)<input class="in" inputmode="decimal" value="${esc(l.p)}" oninput="FN.lineas[${j}].p=this.value;fnUpd(${j})" style="background:var(--card)"></label><b id="fnL${j}" style="flex:none;min-width:70px;text-align:right;padding-bottom:14px">${eurRaw(Math.round(num(l.q || 1) * num(l.p) * 100) / 100, true)}</b></div></div>`).join('')}
       <button type="button" class="btn" style="background:var(--bg);height:42px" onclick="fnAdd()">+ Añadir concepto</button></div>
-    <div class="totals"><div class="row between"><b>Total</b><span class="big" style="font-size:26px" id="fnTot">${eurRaw(fnTotal(), true)}</span></div></div>
+    <div class="totals"><div class="row between"><b>Total</b><span class="big" style="font-size:30px" id="fnTot">${eurRaw(fnTotal(), true)}</span></div></div>
     <span class="muted" style="font-size:12px">${k === 'empresa' ? 'Escribe los precios sin IVA: la factura suma el IVA y resta el IRPF.' : k ? 'Escribe lo que te paga (IVA incluido): la factura saca la base y el IVA de dentro.' : 'Elige el cliente: según su tipo, los precios son sin IVA (empresa) o con IVA incluido (particular).'} Se apunta como cobro pendiente y pasas a la factura con sus datos ya rellenados; allí puedes cambiar todo.</span>
     <button class="btn dark" type="submit">Continuar a la factura</button>
   </form>`);
@@ -2620,7 +2642,7 @@ function renderFacturasMes() {
   const meses = [monthAdd(todayStr().slice(0, 7), -2), monthAdd(todayStr().slice(0, 7), -1), todayStr().slice(0, 7)];
   const fd = f => { const x = parseD(f); return x.getDate() + ' ' + MES_C[x.getMonth()]; };
   openSheet(`<div class="stack">
-    <h1 style="font-size:24px">Hacer facturas</h1>
+    <h1 style="font-size:30px">Hacer facturas</h1>
     <div class="opt">${meses.map(m => `<button type="button" class="${ym === m ? 'on' : ''}" onclick="FM.ym='${m}';renderFacturasMes()" style="text-transform:capitalize">${MES_C[parseD(m + '-01').getMonth()]}</button>`).join('')}<button type="button" class="${ym === 'todo' ? 'on' : ''}" onclick="FM.ym='todo';renderFacturasMes()">Todo</button></div>
     <span class="muted" style="font-size:13px">${ym === 'todo' ? 'Todos los cobros sin factura.' : 'Cobros de ' + MESES[d.getMonth()] + ' sin factura.'} Una factura por cliente con los cobros marcados.</span>
     ${cids.length ? cids.map(cid => { const c = clienteOf(cid), L = by[cid].sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '')), sel = L.filter(i => !FM.off[i.id]);
@@ -2644,7 +2666,7 @@ function sheetSinFactura(ids) {
 function renderSinFactura() {
   const I = SF.ids.map(id => ING().find(x => x.id === id)).filter(Boolean), sin = I.filter(i => !cobrado(i)), c = clienteOf(I[0].cliente_id);
   openSheet(`<div class="stack">
-    <h1 style="font-size:22px">No facturar · ${esc(c.nombre)}</h1>
+    <h1 style="font-size:28px">No facturar · ${esc(c.nombre)}</h1>
     <span class="muted" style="font-size:13px">${I.length === 1 ? 'Este cobro' : 'Estos ' + I.length + ' cobros'} (${eur(sumI(I))}) saldrán de «Hacer facturas» y <b>seguirán contando como ingreso</b>. No llegarán al gestor.</span>
     ${sin.length ? `<div class="col" style="gap:6px"><span class="eyebrow">${sin.length === 1 ? 'Aún figura sin cobrar: ¿cómo te pagó?' : sin.length + ' figuran sin cobrar: ¿cómo te pagaron?'}</span><div class="opt" style="flex-wrap:wrap">${[['efectivo', 'En mano'], ['bizum', 'Bizum'], ['transferencia', 'Transferencia'], ['tarjeta', 'Tarjeta'], ['', 'Siguen sin cobrar']].map(([v, l]) => `<button type="button" class="${SF.metodo === v ? 'on' : ''}" onclick="SF.metodo='${v}';renderSinFactura()">${l}</button>`).join('')}</div></div>` : '<span class="muted" style="font-size:13px">Ya constan como cobrados.</span>'}
     <button class="btn dark" id="sfBtn" onclick="guardarSinFactura()">Quitar de facturación</button>
@@ -2671,7 +2693,7 @@ function renderEnFactura() {
   const dest = sel && (S.fin.clientes.find(x => sel.f.cliente && sel.f.cliente.nif && x.nif && String(x.nif).trim().toLowerCase() === String(sel.f.cliente.nif).trim().toLowerCase()) || S.fin.clientes.find(x => sel.f.cliente && sel.f.cliente.nombre && (metaOf(x.id).nfiscal || x.nombre) === sel.f.cliente.nombre));
   const mover = dest && dest.id !== i.cliente_id ? dest : null, yaCob = !!sel && cobrado(sel.i);
   openSheet(`<div class="stack">
-    <h1 style="font-size:22px">Incluir en una factura hecha</h1>
+    <h1 style="font-size:28px">Incluir en una factura hecha</h1>
     <span class="muted" style="font-size:13px">${esc(c.nombre)} · ${eur(num(i.importe))} · ${esc(i.concepto || lineasOf(i).map(l => l.detalle || l.tipo).join(', '))}</span>
     ${F.length ? `<div class="col" style="gap:6px"><span class="eyebrow">¿En qué factura va?</span>${F.slice(0, 15).map(x => `<button type="button" class="card row between" style="text-align:left;border:2px solid ${x.f.numero === IF_.num ? 'var(--dark)' : 'transparent'};background:var(--bg);padding:10px 12px" onclick="IF_.num='${esc(x.f.numero)}';IF_.metodo='';renderEnFactura()"><span class="col" style="gap:2px;min-width:0"><b style="font-size:14px">${esc(x.f.numero)} · ${esc((x.f.cliente && x.f.cliente.nombre) || clienteOf(x.i.cliente_id).nombre)}</b><span class="muted" style="font-size:12px">${fmtLong(x.f.fecha)} · ${cobrado(x.i) ? 'cobrada' : 'sin cobrar'}</span></span><b>${eur(num(x.f.total))}</b></button>`).join('')}</div>` : '<div class="empty">Aún no hay facturas hechas.</div>'}
     ${sel ? `${mover ? `<label class="row" style="gap:8px;font-size:13px;align-items:flex-start"><input type="checkbox" ${IF_.mover ? 'checked' : ''} style="width:20px;height:20px;flex:none;accent-color:var(--dark)" onchange="IF_.mover=this.checked"><span>Pasar también este cobro a <b>${esc(mover.nombre)}</b> <span class="muted">(el cliente de esa factura)</span></span></label>` : ''}
@@ -2730,7 +2752,7 @@ function renderFactura() {
   const c = clienteOf(FA.cid), t = faCalc();
   const falta = [!cfgF('emisor_nif', '') && 'tu NIF', !cfgF('emisor_direccion', '') && 'tu dirección', !FA.nif && 'el NIF del cliente'].filter(Boolean);
   openSheet(`<form class="stack" onsubmit="generarFactura(event)">
-    <h1 style="font-size:24px">${FA.edit ? 'Editar factura ' + esc(FA.numero) : 'Factura · ' + esc(c.nombre)}</h1>
+    <h1 style="font-size:30px">${FA.edit ? 'Editar factura ' + esc(FA.numero) : 'Factura · ' + esc(c.nombre)}</h1>
     ${(() => { if (!FA.edit) return ''; const q = trimOf(FA.fecha), env = FA.enviada, gest = cfgF('enviado_' + q.anio + q.t, '');
       const msg = [env ? 'Esta factura ya se envió' + (String(env).length >= 10 ? ' el ' + fmtLong(env) : '') + ': si la cambias, tendrás que reenviarla.' : '', gest ? 'El ' + q.t + ' ' + q.anio + ' ya se envió al gestor: avísale de los cambios (puede hacer falta una factura rectificativa).' : ''].filter(Boolean).join(' ');
       return msg ? `<div style="background:var(--warnbg);color:var(--warn);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600">${esc(msg)}</div>` : `<span class="muted" style="font-size:13px">Conserva el nº ${esc(FA.numero)}. Aún no la has enviado: cámbiala todo lo que necesites.</span>`; })()}
@@ -2765,7 +2787,7 @@ function renderFactura() {
 }
 function faAddLinea() { FA.lineas.push({ concepto: '', importe: '', cant: '' }); renderFactura(); setTimeout(() => { const e = document.querySelectorAll('#sheet input[aria-label="Concepto"]'); if (e.length) e[e.length - 1].focus(); }, 50); }
 function faQuitarLinea(k) { if (FA.lineas.length > 1) { FA.lineas.splice(k, 1); renderFactura(); } }
-function faTotHTML(t) { return `<div class="r"><span>Base imponible</span><span>${eurRaw(t.base, true)}</span></div><div class="r"><span>+ IVA ${num(FA.iva)}%</span><span>${eurRaw(t.iva, true)}</span></div>${num(FA.irpf) ? `<div class="r"><span>− IRPF ${num(FA.irpf)}%</span><span>− ${eurRaw(t.irpf, true)}</span></div>` : ''}<div style="border-top:1px solid #3A3C42;margin:4px 0"></div><div class="row between"><b>Total factura</b><span class="big" style="font-size:28px">${eurRaw(t.total, true)}</span></div>`; }
+function faTotHTML(t) { return `<div class="r"><span>Base imponible</span><span>${eurRaw(t.base, true)}</span></div><div class="r"><span>+ IVA ${num(FA.iva)}%</span><span>${eurRaw(t.iva, true)}</span></div>${num(FA.irpf) ? `<div class="r"><span>− IRPF ${num(FA.irpf)}%</span><span>− ${eurRaw(t.irpf, true)}</span></div>` : ''}<div style="border-top:1px solid #3A3C42;margin:4px 0"></div><div class="row between"><b>Total factura</b><span class="big" style="font-size:32px">${eurRaw(t.total, true)}</span></div>`; }
 // precio por sesión de una línea (sobre la base imponible, que es lo que sale en el PDF)
 function faUnitTxt(l) {
   const q = Math.round(num(l.cant)); if (!(q > 0)) return 'Pon las sesiones para ver el precio por sesión';
@@ -2781,7 +2803,7 @@ async function previewFactura() {
   try {
     const d = faPayload(); if (!FA.edit) d.numero = '(borrador)';
     const r = isDemo() ? { html: '<p style="font-family:sans-serif;padding:20px">En modo demo no hay vista previa. Conecta tu Google Sheet.</p>' } : await api('previewFactura', { data: d });
-    openSheet(`<div class="stack"><h1 style="font-size:20px">Vista previa</h1><iframe title="Factura" srcdoc="${esc(r.html)}" style="width:100%;height:65vh;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe></div>`);
+    openSheet(`<div class="stack"><h1 style="font-size:25px">Vista previa</h1><iframe title="Factura" srcdoc="${esc(r.html)}" style="width:100%;height:65vh;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe></div>`);
   } catch (e) { toast(e.message); }
 }
 // el cobro («resumen») debe decir lo mismo que la factura: si cambiaste precios o conceptos al facturar/editar, se actualizan sus líneas e importe
@@ -2835,7 +2857,7 @@ async function generarFactura(ev) {
     else if (mover || sync || movF) await api('saveIngreso', { data: i });
     if (!isDemo() && !FA.edit) { const n = parseInt(String(r.numero).split('-').pop(), 10); if (!isNaN(n)) S.fin.config.siguiente_numero = String(n + 1); }
     LS.set('af_fin_cache', S.fin); render();
-    openSheet(`<div class="stack" style="align-items:stretch;text-align:center"><h1 style="font-size:24px">Factura ${esc(r.numero)} ${FA.edit ? 'actualizada' : 'creada'} ✓</h1><span class="muted">${esc(c.nombre)} · ${eurRaw(faCalc().total, true)}</span>
+    openSheet(`<div class="stack" style="align-items:stretch;text-align:center"><h1 style="font-size:30px">Factura ${esc(r.numero)} ${FA.edit ? 'actualizada' : 'creada'} ✓</h1><span class="muted">${esc(c.nombre)} · ${eurRaw(faCalc().total, true)}</span>
       ${r.url ? `<a class="btn primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir PDF</a>` : '<span class="muted" style="font-size:13px">(En modo demo no se genera el PDF)</span>'}
       ${r.url && c.email ? `<a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);background:var(--bg)" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Factura ' + r.numero)}&body=${encodeURIComponent('Hola,\n\nTe envío la factura ' + r.numero + ':\n' + r.url + '\n\nUn saludo,\n' + cfgF('emisor_nombre', ''))}">Enviar enlace al cliente</a>` : ''}
       <button class="btn" style="background:var(--bg)" onclick="sheetEditarFactura('${FA.ingId}')">Editar la factura antes de enviarla</button>
@@ -2866,7 +2888,7 @@ function renderGestor(prev, cur) {
   const q = GQ, d = datosTrim(q), env = cfgF('enviado_' + q.anio + q.t, '');
   const opt = [prev, cur].map(x => `<button type="button" class="${x.anio === q.anio && x.t === q.t ? 'on' : ''}" onclick="GQ={anio:'${x.anio}',t:'${x.t}'};sheetGestor()">${x.t} ${x.anio}</button>`).join('');
   openSheet(`<div class="stack">
-    <h1 style="font-size:24px">Enviar al gestor</h1>
+    <h1 style="font-size:30px">Enviar al gestor</h1>
     <div class="opt">${opt}</div>
     ${env ? `<span class="badge b-ok" style="align-self:flex-start">Ya enviado el ${esc(env)}</span>` : ''}
     <div class="card stack" style="background:var(--bg);gap:8px">
@@ -2911,7 +2933,7 @@ function viewCaja() {
   const pend = ING().filter(debe);
   return `<div class="stack">
     ${demoBanner()}
-    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:26px" class="grow">Flujo de caja</h1>${eyeBtn()}</div>
+    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:32px" class="grow">Flujo de caja</h1>${eyeBtn()}</div>
     <div class="row between">
       <button class="iconbtn" aria-label="Mes anterior" onclick="S.month=monthAdd(S.month,-1);render()">${ICON.left}</button>
       <b style="font-size:18px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()}</b>
@@ -2980,7 +3002,7 @@ function sheetPuntual(o) {
 function renderPuntual() {
   const cs = [...S.fin.clientes].sort((a, b) => a.nombre.localeCompare(b.nombre));
   openSheet(`<form class="stack" onsubmit="guardarPuntual(event)">
-    <h1 style="font-size:22px">Entrenamiento puntual</h1>
+    <h1 style="font-size:28px">Entrenamiento puntual</h1>
     <label class="f">Cliente nuevo<input class="in" value="${esc(PT.nuevo)}" placeholder="Nombre (si no lo tienes ya)" oninput="PT.nuevo=this.value;if(this.value)PT.cid=''"></label>
     <div class="chips" style="flex-wrap:wrap">${cs.map(c => `<button type="button" class="chip ${PT.cid === c.id ? 'on' : ''}" style="${PT.cid === c.id ? '' : 'background:var(--bg)'}" onclick="ptCli('${c.id}')">${esc(c.nombre)}</button>`).join('')}</div>
     ${tarifaChips('ptTar', PT.det)}
@@ -3067,7 +3089,7 @@ function precioSesion(cid) { const m = metaOf(cid), c = clienteOf(cid); return n
 /* ---- toca un cliente en «Efectivo y Bizum»: cambia en mano ⇄ Bizum de sus cobros del mes o apunta sus sesiones pendientes ---- */
 function sheetPagoCliente(cid) {
   const c = clienteOf(cid), L = ING().filter(i => i.cliente_id === cid && (i.fecha || '').slice(0, 7) === S.month).sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '')), pend = tramoPend(cid).length;
-  openSheet(`<div class="stack"><h1 style="font-size:22px">${esc(c.nombre)}</h1>
+  openSheet(`<div class="stack"><h1 style="font-size:28px">${esc(c.nombre)}</h1>
     <span class="muted" style="font-size:13px">Elige cómo te pagó cada cobro de este mes.</span>
     ${L.length ? L.map(i => `<div class="card stack" style="gap:8px;padding:12px 14px;background:var(--bg)"><div class="row between"><span style="font-size:13px">${esc(i.concepto || lineasOf(i).map(l => l.detalle).filter(Boolean).join(', ') || 'Cobro')} · ${fmtLong(i.fecha).replace(/ \d{4}$/, '')}</span><b>${eur(num(i.importe))}</b></div>
       ${cobrado(i) ? `<div class="opt"><button type="button" class="${i.metodo === 'efectivo' ? 'on' : ''}" onclick="setMetodoCobro('${i.id}','efectivo','${cid}')">En mano</button><button type="button" class="${i.metodo === 'bizum' ? 'on' : ''}" onclick="setMetodoCobro('${i.id}','bizum','${cid}')">Bizum</button></div>` : `<span class="badge b-warn" style="align-self:flex-start">Sin cobrar</span>`}</div>`).join('') : '<div class="empty" style="padding:12px">Este mes no hay cobros apuntados.</div>'}
@@ -3116,10 +3138,10 @@ const mesCls = k => ({ ok: 'b-ok', debe: 'b-bad', pend: 'b-warn', sin: 'b-grey',
 const diaCorto = d => { const x = parseD(d); return DL[(x.getDay() + 6) % 7] + ' ' + x.getDate() + ' ' + MES_C[x.getMonth()]; };
 function mesCab(ym, loading) {
   const md = parseD(ym + '-01');
-  return `<div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:28px" class="grow">Sesiones</h1>${loading ? '<span class="spin"></span>' : `<button class="iconbtn" aria-label="Recargar" onclick="S.monthEv={};S._finFresh=false;loadBonoEv(true);loadFin(true);render()">${ICON.refresh}</button>`}</div>
+  return `<div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:35px" class="grow">Sesiones</h1>${loading ? '<span class="spin"></span>' : `<button class="iconbtn" aria-label="Recargar" onclick="S.monthEv={};S._finFresh=false;loadBonoEv(true);loadFin(true);render()">${ICON.refresh}</button>`}</div>
     <div class="row between">
       <button class="iconbtn" aria-label="Mes anterior" onclick="S.month=monthAdd(S.month,-1);render()">${ICON.left}</button>
-      <h1 style="font-size:22px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()}</h1>
+      <h1 style="font-size:28px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()}</h1>
       <button class="iconbtn" aria-label="Mes siguiente" onclick="S.month=monthAdd(S.month,1);render()">${ICON.right}</button>
     </div>`;
 }
@@ -3145,7 +3167,7 @@ function viewMes() {
     ${demoBanner()}
     ${mesCab(ym, S.loadingBonoEv)}
     <div class="hero">
-      <div class="row between" style="align-items:flex-end"><div class="col"><span style="font-size:12px;color:var(--dmuted);font-weight:600">Sesiones este mes</span><span class="big" style="font-size:40px">${n}</span></div><span style="font-size:13px;color:var(--dmuted);text-align:right">${hechas} hechas · ${n - hechas} por hacer<br>${rows.length} cliente${rows.length === 1 ? '' : 's'}</span></div>
+      <div class="row between" style="align-items:flex-end"><div class="col"><span style="font-size:12px;color:var(--dmuted);font-weight:600">Sesiones este mes</span><span class="big" style="font-size:46px">${n}</span></div><span style="font-size:13px;color:var(--dmuted);text-align:right">${hechas} hechas · ${n - hechas} por hacer<br>${rows.length} cliente${rows.length === 1 ? '' : 's'}</span></div>
       <div class="grid3">
         <div class="mini"><span>Pagadas</span><span style="color:#7FD1AE">${ok}</span></div>
         <div class="mini"><span>Sin pagar</span><span style="color:#F0A090">${debe}</span></div>
@@ -3174,7 +3196,7 @@ function sesRow(s) {
 function sheetDiaMes(d) {
   const L = (mesSesiones(S.month) || []).filter(s => s.d === d), dd = parseD(d), act = L.filter(s => s.est.k !== 'excl');
   openSheet(`<div class="stack">
-    <h1 style="font-size:24px">${DIAS[(dd.getDay() + 6) % 7]} ${dd.getDate()} de ${MESES[dd.getMonth()]}</h1>
+    <h1 style="font-size:30px">${DIAS[(dd.getDay() + 6) % 7]} ${dd.getDate()} de ${MESES[dd.getMonth()]}</h1>
     ${act.length ? `<span class="muted" style="font-size:13px">${ses(act.length)} · ${act.filter(s => s.est.k === 'ok').length} pagada${act.filter(s => s.est.k === 'ok').length === 1 ? '' : 's'}${act.filter(s => s.est.k === 'debe').length ? ' · <b style="color:var(--bad)">' + act.filter(s => s.est.k === 'debe').length + ' sin pagar</b>' : ''}</span>` : ''}
     <div class="card" style="padding:4px 14px;background:var(--bg)">${L.length ? L.map(sesRow).join('') : '<div class="empty">Sin sesiones de clientes este día.</div>'}</div>
     ${allBonos().length ? `<button class="btn" style="background:var(--bg)" onclick="sheetRestarDia('${d}')">− Restar una sesión de un bono este día</button>` : ''}
@@ -3197,7 +3219,7 @@ function sheetClienteMes(cid) {
   const m = metaOf(cid), falta = [!c.nif && 'NIF', !c.direccion && 'dirección'].filter(Boolean), factura = (c.factura || 'si') !== 'no';
   const pf = I.some(porFacturar), ok = act.filter(s => s.est.k === 'ok').length;
   openSheet(`<div class="stack">
-    <h1 style="font-size:24px">${esc(c.nombre)}</h1>
+    <h1 style="font-size:30px">${esc(c.nombre)}</h1>
     <span class="muted" style="font-size:13px;text-transform:capitalize">${MESES[md.getMonth()]} ${md.getFullYear()} · ${ses(act.length)}${contratoOf(cid) ? ' de ' + contratoOf(cid).n : ''} · ${ok} pagada${ok === 1 ? '' : 's'}</span>
     ${(porTramos(cid) || hastaPagado(cid)) ? (() => { const P = tramoPend(cid), p = precioSesion(cid); return `<div class="card stack" style="gap:6px;background:var(--warnbg)"><b style="color:var(--warn)">${P.length ? ses(P.length) + ' por cobrar' + (p ? ' · ' + eur(Math.round(P.length * p * 100) / 100) : '') : 'Nada por cobrar este mes'}</b><span class="muted" style="font-size:12px">Paga en efectivo a final de mes.${hastaPagado(cid) ? ' Pagado hasta el ' + fmtLong(hastaPagado(cid)) + '.' : ''}</span><button class="btn dark" style="height:44px" onclick="sheetCobrarTramo('${cid}')">Cobrar sesiones</button></div>`; })() : ''}
     ${contratoOf(cid) ? `<span class="muted" style="font-size:13px">Contrato: ${esc(contratoTxt(contratoOf(cid)))} = ${eur(contratoOf(cid).total)} al mes</span>` : ''}
@@ -3291,12 +3313,12 @@ function viewBonos() {
   const L = bonosResumen().sort((a, b) => (b.st.sinBonoPast - a.st.sinBonoPast) || (a.st.quedan - b.st.quedan));
   return `<div class="stack">
     ${demoBanner()}
-    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:28px" class="grow">Bonos</h1>${S.loadingBonoEv ? '<span class="spin"></span>' : `<button class="iconbtn" aria-label="Recargar" onclick="loadBonoEv(true)">${ICON.refresh}</button>`}</div>
+    <div class="row"><button class="iconbtn" aria-label="Volver" onclick="go('resumen')">${ICON.left}</button><h1 style="font-size:35px" class="grow">Bonos</h1>${S.loadingBonoEv ? '<span class="spin"></span>' : `<button class="iconbtn" aria-label="Recargar" onclick="loadBonoEv(true)">${ICON.refresh}</button>`}</div>
     <span class="muted" style="font-size:13px">Las sesiones se descuentan con los eventos de tu agenda que llevan el nombre del cliente. ● hecha · ○ reservada</span>
     <div class="card" style="padding:4px 14px">${L.length ? L.map(x => { const a = x.st.activo;
       return `<button class="li" onclick="sheetFicha('${x.id}')"><span class="av" style="background:${x.c.color || '#6B6E75'}22;color:${x.c.color || '#6B6E75'}">${esc(initials(x.c.nombre))}</span>
       <span class="col grow" style="gap:5px"><b style="font-size:14px">${esc(x.c.nombre)}</b>${a ? dots(a.n, a.hechas, a.reservadas) : '<span class="muted" style="font-size:12px">Bono terminado</span>'}<span class="muted" style="font-size:11px">${x.st.bonos.reduce((s, b) => s + b.hechas, 0)} hechas de ${x.st.bonos.reduce((s, b) => s + b.n, 0)} compradas</span></span>
-      <span class="col" style="align-items:flex-end;gap:3px"><b class="big" style="font-size:22px;color:${x.st.quedan <= 1 ? 'var(--warn)' : 'var(--ink)'}">${x.st.quedan}</b><span class="muted" style="font-size:11px">quedan</span>${x.st.sinBonoPast ? `<span class="badge b-bad">${x.st.sinBonoPast} sin pagar</span>` : x.st.quedan <= 1 ? '<span class="badge b-warn">Renovar</span>' : ''}</span></button>`; }).join('') : `<div class="empty">Aún no has vendido bonos. Elige un cliente abajo y pulsa «+ Bono».</div>`}</div>
+      <span class="col" style="align-items:flex-end;gap:3px"><b class="big" style="font-size:25px;color:${x.st.quedan <= 1 ? 'var(--warn)' : 'var(--ink)'}">${x.st.quedan}</b><span class="muted" style="font-size:11px">quedan</span>${x.st.sinBonoPast ? `<span class="badge b-bad">${x.st.sinBonoPast} sin pagar</span>` : x.st.quedan <= 1 ? '<span class="badge b-warn">Renovar</span>' : ''}</span></button>`; }).join('') : `<div class="empty">Aún no has vendido bonos. Elige un cliente abajo y pulsa «+ Bono».</div>`}</div>
     ${(() => { const con = new Set(L.map(x => x.id)); const sin = [...S.fin.clientes].filter(c => !con.has(c.id)).sort((a, b) => a.nombre.localeCompare(b.nombre));
       return sin.length ? `<span class="eyebrow">Clientes sin bono</span><div class="card" style="padding:4px 14px">${sin.map(c => `<div class="li"><span class="av" style="background:${c.color || '#6B6E75'}22;color:${c.color || '#6B6E75'}">${esc(initials(c.nombre))}</span><button class="col grow" style="gap:1px;border:0;background:none;text-align:left;padding:0" onclick="sheetFicha('${c.id}')"><b style="font-size:14px">${esc(c.nombre)}</b><span class="muted" style="font-size:12px">Ver ficha</span></button><button class="chip" style="background:var(--dark);color:#fff" onclick="sheetVenta('${c.id}',${num(metaOf(c.id).nbono) || 4})">Cobrar</button></div>`).join('')}</div>` : ''; })()}
     <button class="btn dark" onclick="sheetCliente()">+ Nuevo cliente</button>
@@ -3312,12 +3334,12 @@ function sheetFicha(cid) {
   const fmtS = s => { const d = parseD(s.start); return DL[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + MES_C[d.getMonth()] + ' · ' + hm(s.start); };
   openSheet(`<div class="stack">
     <div class="row" style="gap:12px"><span class="av" style="width:48px;height:48px;background:${c.color || '#6B6E75'}22;color:${c.color || '#6B6E75'}">${esc(initials(c.nombre))}</span>
-      <div class="col grow"><h1 style="font-size:22px">${esc(c.nombre)}</h1><span class="muted" style="font-size:12px">En la agenda: «${esc(aliasOf(c))}»${m.area ? ' · ' + esc(catOf(m.area).nombre) : ''}</span></div>
+      <div class="col grow"><h1 style="font-size:28px">${esc(c.nombre)}</h1><span class="muted" style="font-size:12px">En la agenda: «${esc(aliasOf(c))}»${m.area ? ' · ' + esc(catOf(m.area).nombre) : ''}</span></div>
       <button class="chip" style="background:var(--bg)" onclick="CC_back='ficha';sheetCliente('${cid}');CC_back='ficha'">Editar</button></div>
     ${st ? resumenAtleta(cid, st) : ''}
     ${cuentaHTML(cid)}
     ${st ? `<div class="card stack" style="background:var(--bg);gap:10px">
-      <div class="row between" style="align-items:flex-end"><div class="col"><span class="eyebrow">${a ? 'Bono actual' : 'Sin bono activo'}</span><span class="big" style="font-size:34px">${st.quedan} <span style="font-size:15px;font-weight:600">${st.quedan === 1 ? 'sesión' : 'sesiones'} ${st.quedan === 1 ? 'queda' : 'quedan'}</span></span></div>${S.loadingBonoEv ? '<span class="spin"></span>' : ''}</div>
+      <div class="row between" style="align-items:flex-end"><div class="col"><span class="eyebrow">${a ? 'Bono actual' : 'Sin bono activo'}</span><span class="big" style="font-size:39px">${st.quedan} <span style="font-size:15px;font-weight:600">${st.quedan === 1 ? 'sesión' : 'sesiones'} ${st.quedan === 1 ? 'queda' : 'quedan'}</span></span></div>${S.loadingBonoEv ? '<span class="spin"></span>' : ''}</div>
       ${a ? dots(a.n, a.hechas, a.reservadas) + `<span class="muted" style="font-size:12px">Bono de ${a.n} · ${fmtLong(a.fecha)} · ${eur(a.importe)} · ${a.cobrado ? 'cobrado' : '<b style="color:var(--warn)">pendiente de cobro</b>'}</span>
         <div class="row" style="gap:8px"><button class="chip" style="background:var(--card)" onclick="S._fichaId=null;sheetIngreso('${a.ingId}')">Editar este bono</button><button class="chip" style="background:var(--badbg);color:var(--bad)" onclick="borrarBono('${a.ingId}','${cid}')">Borrar este bono</button></div>
         <div class="row" style="gap:8px;align-items:center"><button class="btn dark" style="height:44px;flex:1" onclick="ajustarPrevias('${a.ingId}',${a.li},1,'${cid}')">− Restar 1 sesión</button><button class="btn" style="height:44px;flex:1;background:var(--card)" ${a.previas ? '' : 'disabled'} onclick="ajustarPrevias('${a.ingId}',${a.li},-1,'${cid}')">+ Devolver 1</button></div>
@@ -3353,7 +3375,7 @@ async function ajustarPrevias(ingId, li, delta, cid, diaFijo) {
 function sheetRestarDia(d) {
   if (!S.fin) return;
   const L = bonosResumen().filter(x => x.st.activo).sort((a, b) => a.c.nombre.localeCompare(b.c.nombre)), dd = parseD(d);
-  openSheet(`<div class="stack"><h1 style="font-size:22px">Restar sesión · ${DIAS[(dd.getDay() + 6) % 7]} ${dd.getDate()} ${MESES[dd.getMonth()]}</h1>
+  openSheet(`<div class="stack"><h1 style="font-size:28px">Restar sesión · ${DIAS[(dd.getDay() + 6) % 7]} ${dd.getDate()} ${MESES[dd.getMonth()]}</h1>
     <span class="muted" style="font-size:13px">Elige el cliente: se descuenta 1 sesión de su bono con esta fecha. Úsalo para sesiones que no están en la agenda (las de la agenda ya se descuentan solas).</span>
     ${L.length ? `<div class="card" style="padding:4px 14px;background:var(--bg)">${L.map(x => { const a = x.st.activo; return `<button class="li" onclick="ajustarPrevias('${a.ingId}',${a.li},1,'${x.id}','${d}')"><span class="av" style="background:${x.c.color || '#6B6E75'}22;color:${x.c.color || '#6B6E75'}">${esc(initials(x.c.nombre))}</span><span class="col grow" style="gap:2px;text-align:left"><b style="font-size:14px">${esc(x.c.nombre)}</b><span class="muted" style="font-size:12px">Bono de ${a.n} · quedan ${x.st.quedan}${a.cobrado ? '' : ' · pendiente de pago'}</span></span><b style="font-size:13px">− 1</b></button>`; }).join('')}</div>` : '<div class="empty">Ningún cliente tiene un bono activo.</div>'}
   </div>`);
@@ -3389,7 +3411,7 @@ function resumenAtleta(cid, st) {
   st.sinBono.forEach(x => L.push({ d: x.start.slice(0, 10), t: hm(x.start), lab: 'Sin bono', fut: x.start >= now, sin: 1 }));
   L.sort((a, b) => (a.d || '0').localeCompare(b.d || '0') || a.t.localeCompare(b.t));
   const fd = d0 => { if (!d0) return 'sin fecha'; const d = parseD(d0); return DL[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + MES_C[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2); };
-  const box = (n, l, c) => `<div style="background:var(--card);border-radius:12px;padding:8px 6px;text-align:center"><b class="big" style="font-size:22px;${c ? 'color:' + c : ''}">${n}</b><br><span class="muted" style="font-size:11px">${l}</span></div>`;
+  const box = (n, l, c) => `<div style="background:var(--card);border-radius:12px;padding:8px 6px;text-align:center"><b class="big" style="font-size:25px;${c ? 'color:' + c : ''}">${n}</b><br><span class="muted" style="font-size:11px">${l}</span></div>`;
   const open = S._resOpen === cid;
   return `<div class="card stack" style="background:var(--bg);gap:10px">
     <span class="eyebrow">Resumen del atleta</span>
@@ -3429,7 +3451,7 @@ function renderVenta() {
   const c = clienteOf(VT.cid), n = Math.max(1, Math.round(num(VT.n)) || 1), forma = VT.cobrado !== 'si' ? 'debe' : (VT.metodo || 'efectivo'), nb = num(metaOf(VT.cid).nbono) || 4;
   const chips = [...new Set([1, nb, nb * 2, n])].sort((a, b) => a - b);
   openSheet(`<form class="stack" onsubmit="guardarVenta(event)">
-    <h1 style="font-size:22px">Cobrar sesiones · ${esc(c.nombre)}</h1>
+    <h1 style="font-size:28px">Cobrar sesiones · ${esc(c.nombre)}</h1>
     ${VT.pend ? `<span class="muted" style="font-size:13px">Tiene <b>${ses(VT.pend)} sin pagar</b> desde el ${esc(fmtLong(VT.fecha))}: ya están contadas abajo.</span>` : ''}
     ${(VT.absorbe || []).length ? `<span style="font-size:12px;background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 10px">Incluye ${VT.absorbe.map(id => { const i = ING().find(x => x.id === id); return i ? esc((i.concepto || 'cobro') + ' de ' + eur(num(i.importe)) + ' (' + fmtLong(i.fecha).replace(/ \d{4}$/, '') + ')') : ''; }).filter(Boolean).join(', ')} que tenías apuntado sin pagar: este pago lo sustituye y no contará dos veces.</span>` : ''}
     <div class="col" style="gap:6px"><span class="eyebrow">¿Por cuántas sesiones es el pago?</span>
@@ -3526,14 +3548,14 @@ async function setWidgetColor(id, hex) {
   catch (e) { toast(e.message); }
 }
 // paleta propia (el selector de color del iPhone se cerraba al repintar la pantalla)
-const SWATCHES = ['#F6C6D0','#F9D3B4','#F7E7A6','#CFE8B9','#B5E3D8','#BBD9F2','#D5C8F0','#DDDAD3',
+const SWATCHES = ['#F6C6D0','#F9D3B4','#F7E7A6','#CFE8B9','#B5E3D8','#BBD9F2','#D5C8F0','#DADCE0',
   '#EE9DB0','#F4B183','#EFD36A','#A6D48A','#84CDBB','#8EBEE8','#B3A0E3','#B9B5AC',
-  '#DB6F8B','#E58A4E','#DDB63A','#74B85C','#4FAE99','#5B98D6','#8C74CF','#8D8A83',
+  '#DB6F8B','#E58A4E','#DDB63A','#74B85C','#4FAE99','#5B98D6','#8C74CF','#767A81',
   '#9C2F5B','#A8471A','#8A6A00','#3F7A2C','#1B5E48','#2F3F9E','#5E3F82','#3B3D44'];
 function swatchGrid(sel, fn) { return `<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px">${SWATCHES.map(c => `<button type="button" aria-label="Color ${c}" onclick="${fn}('${c}')" style="aspect-ratio:1;border-radius:10px;background:${c};border:${String(sel).toLowerCase() === c.toLowerCase() ? '3px solid var(--ink)' : '1px solid #0001'};padding:0"></button>`).join('')}</div>`; }
 function sheetWColor(id) {
   const k = S.cats.find(x => x.id === id); if (!k) return;
-  openSheet(`<div class="stack"><h1 style="font-size:22px">Color de ${esc(k.nombre)} en el widget</h1>
+  openSheet(`<div class="stack"><h1 style="font-size:28px">Color de ${esc(k.nombre)} en el widget</h1>
     ${swatchGrid(widgetColor(k), `pickW_${''}`).replace(/pickW_\('/g, `setWidgetColor('${id}','`)}
     ${wcOf(k) ? `<button class="btn" style="background:var(--bg)" onclick="setWidgetColor('${id}','')">Volver al color del área</button>` : ''}
   </div>`);
@@ -3556,7 +3578,7 @@ function sheetArea(id, from) {
 function renderArea() {
   const cls = AR.id ? clientsOfArea(AR.id) : [];
   openSheet(`<form class="stack" onsubmit="guardarArea(event)">
-    <h1 style="font-size:24px">${AR.id ? 'Editar área' : 'Nueva área'}</h1>
+    <h1 style="font-size:30px">${AR.id ? 'Editar área' : 'Nueva área'}</h1>
     <label class="f">Nombre<input class="in" required value="${esc(AR.nombre)}" oninput="AR.nombre=this.value" placeholder="Ej. Best Athletes"></label>
     <div class="col" style="gap:6px"><span class="eyebrow">Color</span><div class="row" style="gap:8px;flex-wrap:wrap">${AREA_PALETTE.map(p => `<button type="button" aria-label="Color ${p[0]}" onclick="AR.fg='${p[0]}';AR.bg='${p[1]}';renderArea()" style="width:40px;height:40px;border-radius:12px;background:${p[1]};border:${AR.fg === p[0] ? '3px solid ' + p[0] : '0'};display:flex;align-items:center;justify-content:center"><i style="width:14px;height:14px;border-radius:7px;background:${p[0]}"></i></button>`).join('')}</div>
       <span class="eyebrow" style="margin-top:4px">O elige otro</span>${swatchGrid(areaMain(AR), 'pickArea')}</div>
