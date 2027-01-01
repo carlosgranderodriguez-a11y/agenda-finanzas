@@ -206,7 +206,7 @@ label.f{font-weight:600;letter-spacing:.06em}
 /* =========================================================
    AGENDA · FINANZAS — Carlos Grande
    ========================================================= */
-const VERSION = 'v104';
+const VERSION = 'v105';
 const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbyZM7ZBlN7ibU6Z72bBFwcFIzRF5v0oBH6jaqyvqRREasCss710YgSD7P4zWucRdVi8TQ/exec';
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -3049,6 +3049,7 @@ function puntualEnEvento(e) {
   if (!S.fin) return '';
   const i = ingresoDeEvento(e);
   if (i) return `<button class="card row between" style="border:0;text-align:left;width:100%;background:var(--okbg)" onclick="sheetVerIngreso('${i.id}')"><span style="font-size:13px;color:var(--ok);font-weight:700">${cobrado(i) ? 'Pagado' : 'Apuntado (te debe)'} · ${eur(num(i.importe))}${i.metodo ? ' · ' + metNom(i.metodo) : ''}</span><span>›</span></button>`;
+  if (actDe(e) || noCobra(e)) return '';  // actividad personal o reunión: no se ofrece cobrar
   const c = S.fin.clientes.find(x => titleHas(e, x));
   const nb = c ? (num(metaOf(c.id).nbono) || 4) : 4, pb = c ? num(metaOf(c.id).pbono) : 0;
   return c ? `<button class="btn primary" onclick="sheetVenta('${c.id}',${nb},'${e.start.slice(0, 10)}')">Cobrar sesiones${pb ? ' · bono de ' + nb + ' ' + eur(pb) : ''} (en mano, Bizum…)</button>` : `<button class="btn primary" onclick="sheetPuntual({cid:'',fecha:'${e.start.slice(0, 10)}',ev:'${esc(evKey(e))}'})">Cobrar como entreno puntual</button>`;

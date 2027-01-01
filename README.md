@@ -167,3 +167,7 @@ Solo cambia cómo se ve; el funcionamiento es el mismo.
 ## v104 · Colores suaves en barras y puntos (2 ene 2027)
 
 Las barras de reparto, la leyenda y los puntos de cada área (Hoy, Semana y Resumen) usan un tono suave del color del área (`softOf`) en lugar del tono oscuro. El color guardado de cada área y el texto de las citas no cambian.
+
+## v105 · Sin botón de cobrar en actividades personales (2 ene 2027)
+
+En el detalle de un evento marcado como actividad personal (pádel, cita médica…) o reunión ya no aparece «Cobrar como entreno puntual» ni «Cobrar sesiones». Si el evento ya tenía un cobro apuntado, se sigue mostrando.
