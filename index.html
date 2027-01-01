@@ -206,7 +206,7 @@ label.f{font-weight:600;letter-spacing:.06em}
 /* =========================================================
    AGENDA · FINANZAS — Carlos Grande
    ========================================================= */
-const VERSION = 'v103';
+const VERSION = 'v104';
 const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbyZM7ZBlN7ibU6Z72bBFwcFIzRF5v0oBH6jaqyvqRREasCss710YgSD7P4zWucRdVi8TQ/exec';
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -305,6 +305,9 @@ function tmpsDeCola() {
 }
 try { tmpsDeCola(); } catch (e) {}
 const catOf = id => S.cats.find(c => c.id === id) || OTRO;
+// Tono suave de cada área para barras y puntos (solo aspecto; el color guardado del área no cambia)
+const SOFT = { '#1b5e48': '#7CCFB9', '#2f3f9e': '#7FB3E6', '#7a4e00': '#F4A261', '#a8471a': '#F08C7A', '#5e3f82': '#B7A3EC', '#9c2f5b': '#E58FB1', '#1f6e78': '#7EC8D8', '#5b6b12': '#B9CF7A', '#3b4a5e': '#A9B4C2', '#8a6a00': '#EBCB6B', '#4a4d55': '#B9BDC4' };
+function softOf(k) { const f = String(k.fg || '').toLowerCase(); if (SOFT[f]) return SOFT[f]; try { if (lum(k.bg) <= 0.85) return k.bg; const a = hexRGB(k.bg), b = hexRGB(k.fg); return rgbHex(a.map((v, i) => v * 0.6 + b[i] * 0.4)); } catch (e) { return k.fg; } }
 function visibleCats(list) { const off = LS.get('af_areas_off', []); return list.filter(k => !off.includes(k.id)); }
 const AREA_PALETTE = [['#9C2F5B', '#F6DCE7'], ['#1F6E78', '#D3EBEE'], ['#5B6B12', '#E6ECCB'], ['#3B4A5E', '#DDE3EA'], ['#8A6A00', '#F4EABF'], ['#1B5E48', '#D6EDE2'], ['#2F3F9E', '#DCE1F6'], ['#A8471A', '#F7DDCC'], ['#5E3F82', '#E6DCF1'], ['#7A4E00', '#F3E4BF']];
 // datos extra de cada cliente (área de la agenda y concepto de finanzas), guardados en Config → clientes_meta
@@ -747,7 +750,7 @@ function viewHoy() {
   const strip = [0, 1, 2, 3, 4, 5, 6].map(i => {
     const di = addDays(mon, i);
     const cats = [...new Set(dayEvents(di).map(e => e.cat))].slice(0, 4);
-    return `<button class="wd ${di === d ? 'on' : ''} ${di === todayStr() ? 'today' : ''}" onclick="S.day='${di}';render()"><span class="l">${DL[i]}</span><span class="n">${parseD(di).getDate()}</span><span class="dots">${cats.map(c => `<span style="background:${di === d ? catOf(c).bg : catOf(c).fg}"></span>`).join('')}</span></button>`;
+    return `<button class="wd ${di === d ? 'on' : ''} ${di === todayStr() ? 'today' : ''}" onclick="S.day='${di}';render()"><span class="l">${DL[i]}</span><span class="n">${parseD(di).getDate()}</span><span class="dots">${cats.map(c => `<span style="background:${di === d ? catOf(c).bg : softOf(catOf(c))}"></span>`).join('')}</span></button>`;
   }).join('');
   return `<div class="stack">
     ${demoBanner()}
@@ -805,7 +808,7 @@ function timeline(d, evs) {
     const nombreArea = (it.e._tmp ? '⏳ Sin guardar · ' : '') + (it.e.cat === 'otro' ? 'Sin área' : c.nombre);
     const time = hm(it.e.start) + '–' + hm(it.e.end);
     html += `<button class="ev ${short ? 'short' : ''}" style="top:${top}px;height:${hgt}px;left:calc(${left}% + ${it.col ? 2 : 0}px);width:calc(${w}% - ${it.ncol > 1 ? 2 : 0}px);background:${c.bg};color:${c.fg}" data-id="${esc(it.e.id)}" data-start="${it.e.start}" onclick="if(Date.now()-(S._noClick||0)>600)sheetDetalle('${esc(it.e.id)}','${it.e.start}')">` +
-      (short ? `<span class="t"><i style="display:inline-block;width:7px;height:7px;border-radius:4px;background:${c.fg};margin-right:6px;vertical-align:1px"></i>${esc(it.e.title)}</span>${it.ncol < 3 ? `<span style="font-size:11px;font-weight:600;flex:none;margin-left:6px">${hm(it.e.start)}</span>` : ''}`
+      (short ? `<span class="t"><i style="display:inline-block;width:7px;height:7px;border-radius:4px;background:${softOf(c)};margin-right:6px;vertical-align:1px"></i>${esc(it.e.title)}</span>${it.ncol < 3 ? `<span style="font-size:11px;font-weight:600;flex:none;margin-left:6px">${hm(it.e.start)}</span>` : ''}`
              : mid ? `<span class="k" style="font-size:9.5px">${esc(nombreArea)} · ${time}</span><span class="t" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.e.title)}</span>`
              : `<span class="k">${esc(nombreArea)} · ${time}</span><span class="t">${esc(it.e.title)}</span>${it.e.location ? `<span class="s">${esc(it.e.location)}</span>` : ''}`) + `</button>`;
   });
@@ -1257,8 +1260,8 @@ function viewSemana() {
       <button class="iconbtn" aria-label="Recargar" onclick="S._manualRefresh=true;loadWeek('${mon}',true)">${ICON.refresh}</button>
       <button class="iconbtn" aria-label="Semana siguiente" onclick="S.day=addDays(S.day,7);render()">${ICON.right}</button>
     </div>
-    ${total ? `<div class="catbar">${cats.map(c => `<span style="flex:${byCat[c.id]};background:${c.fg}"></span>`).join('')}</div>
-    <div class="legend">${cats.map(c => `<span><i style="background:${c.fg}"></i>${esc(c.nombre)} <b>${hfmt(byCat[c.id])} h</b></span>`).join('')}</div>` : ''}
+    ${total ? `<div class="catbar">${cats.map(c => `<span style="flex:${byCat[c.id]};background:${softOf(c)}"></span>`).join('')}</div>
+    <div class="legend">${cats.map(c => `<span><i style="background:${softOf(c)}"></i>${esc(c.nombre)} <b>${hfmt(byCat[c.id])} h</b></span>`).join('')}</div>` : ''}
     <div>
       <div class="wg" style="margin-bottom:6px"><div class="hours"></div><div class="days">${DL.map((l, i) => `<div style="text-align:center;font-size:11px;font-weight:700;color:${addDays(mon, i) === todayStr() ? 'var(--now)' : 'var(--muted)'}">${l} ${parseD(addDays(mon, i)).getDate()}</div>`).join('')}</div></div>
       <div class="wg"><div class="hours" style="height:${H}px">${hours}</div><div class="days">${days}</div></div>
@@ -1306,13 +1309,13 @@ function viewHoras() {
     ${!known && S.loadingWeek[mon] ? `<div class="empty"><span class="spin"></span> Cargando agenda…</div>` : `
     <div class="card stack" style="gap:12px">
       <div class="row between"><b>Horas trabajadas por sector</b>${P ? `<span class="muted" style="font-size:12px">sem. anterior ${hfmt(P.total)} h${Math.abs(dif) >= 0.05 ? ` · <b style="color:${dif > 0 ? 'var(--ink)' : 'var(--muted)'}">${dif > 0 ? '+' : '−'}${hfmt(Math.abs(dif))} h</b>` : ''}</span>` : ''}</div>
-      ${cats.length ? `<div class="catbar">${cats.map(c => `<span style="flex:${R.work[c.id]};background:${c.fg}"></span>`).join('')}</div>
-      <div class="col">${cats.map(c => { const h = R.work[c.id], ph = P ? (P.work[c.id] || 0) : null; return `<div class="li" style="padding:10px 0"><i style="width:10px;height:10px;border-radius:5px;background:${c.fg};flex:none"></i><span class="col grow" style="gap:1px"><b style="font-size:14px">${esc(c.nombre)}</b><span class="muted" style="font-size:12px">${R.n[c.id]} bloque${R.n[c.id] === 1 ? '' : 's'} · ${Math.round(h / R.total * 100)} %${ph != null ? ' · antes ' + hfmt(ph) + ' h' : ''}</span></span><b class="big" style="font-size:21px">${hfmt(h)} h</b></div>`; }).join('')}</div>
+      ${cats.length ? `<div class="catbar">${cats.map(c => `<span style="flex:${R.work[c.id]};background:${softOf(c)}"></span>`).join('')}</div>
+      <div class="col">${cats.map(c => { const h = R.work[c.id], ph = P ? (P.work[c.id] || 0) : null; return `<div class="li" style="padding:10px 0"><i style="width:10px;height:10px;border-radius:5px;background:${softOf(c)};flex:none"></i><span class="col grow" style="gap:1px"><b style="font-size:14px">${esc(c.nombre)}</b><span class="muted" style="font-size:12px">${R.n[c.id]} bloque${R.n[c.id] === 1 ? '' : 's'} · ${Math.round(h / R.total * 100)} %${ph != null ? ' · antes ' + hfmt(ph) + ' h' : ''}</span></span><b class="big" style="font-size:21px">${hfmt(h)} h</b></div>`; }).join('')}</div>
       ${R.reu ? `<span class="muted" style="font-size:12px">🤝 De ellas, ${hfmt(R.reu)} h en reuniones (no se cobran).</span>` : ''}` : `<span class="muted" style="font-size:13px">No hay horas de trabajo esta semana.</span>`}
     </div>
     ${R.total ? `<div class="card stack" style="gap:8px">
       <b>Por día</b>
-      ${R.days.map((o, i) => { const di = addDays(mon, i); return `<button class="row" style="gap:10px;border:0;background:none;padding:2px 0;width:100%" onclick="S.day='${di}';go('hoy')"><span style="width:38px;flex:none;text-align:left;font-size:12px;font-weight:700;color:${di === todayStr() ? 'var(--now)' : 'var(--muted)'}">${DL[i]} ${parseD(di).getDate()}</span><span class="grow" style="height:12px;border-radius:6px;background:var(--bg);overflow:hidden;display:flex"><span style="display:flex;width:${dayTot[i] / maxDay * 100}%;gap:1px">${S.cats.filter(c => o[c.id]).map(c => `<span style="flex:${o[c.id]};background:${c.fg}"></span>`).join('')}</span></span><b style="width:44px;flex:none;text-align:right;font-size:13px">${dayTot[i] ? hfmt(dayTot[i]) + ' h' : '–'}</b></button>`; }).join('')}
+      ${R.days.map((o, i) => { const di = addDays(mon, i); return `<button class="row" style="gap:10px;border:0;background:none;padding:2px 0;width:100%" onclick="S.day='${di}';go('hoy')"><span style="width:38px;flex:none;text-align:left;font-size:12px;font-weight:700;color:${di === todayStr() ? 'var(--now)' : 'var(--muted)'}">${DL[i]} ${parseD(di).getDate()}</span><span class="grow" style="height:12px;border-radius:6px;background:var(--bg);overflow:hidden;display:flex"><span style="display:flex;width:${dayTot[i] / maxDay * 100}%;gap:1px">${S.cats.filter(c => o[c.id]).map(c => `<span style="flex:${o[c.id]};background:${softOf(c)}"></span>`).join('')}</span></span><b style="width:44px;flex:none;text-align:right;font-size:13px">${dayTot[i] ? hfmt(dayTot[i]) + ' h' : '–'}</b></button>`; }).join('')}
     </div>` : ''}
     <div class="card stack" style="gap:8px">
       <div class="row between"><b>Actividades personales</b><span class="muted" style="font-size:12px">${R.perH ? hfmt(R.perH) + ' h · ' : ''}no es trabajo</span></div>

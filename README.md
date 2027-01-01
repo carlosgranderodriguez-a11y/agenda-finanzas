@@ -163,3 +163,7 @@ Solo cambia cómo se ve; el funcionamiento es el mismo.
 - Menú inferior blanco flotante, con la pestaña activa en negro y el botón «+» en naranja.
 - Acento naranja (`--accent`, `--pop`) en lugar del azul añil. Los colores de cada área no cambian.
 - El widget de iPhone (`widget.js`) no se ha tocado.
+
+## v104 · Colores suaves en barras y puntos (2 ene 2027)
+
+Las barras de reparto, la leyenda y los puntos de cada área (Hoy, Semana y Resumen) usan un tono suave del color del área (`softOf`) en lugar del tono oscuro. El color guardado de cada área y el texto de las citas no cambian.
