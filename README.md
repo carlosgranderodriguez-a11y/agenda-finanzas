@@ -171,3 +171,7 @@ Las barras de reparto, la leyenda y los puntos de cada área (Hoy, Semana y Resu
 ## v105 · Sin botón de cobrar en actividades personales (2 ene 2027)
 
 En el detalle de un evento marcado como actividad personal (pádel, cita médica…) o reunión ya no aparece «Cobrar como entreno puntual» ni «Cobrar sesiones». Si el evento ya tenía un cobro apuntado, se sigue mostrando.
+
+## v107 · Repetir al editar un evento (2 ene 2027)
+
+«Editar evento» incluye ahora «Repetir» (cada semana o cada 2 semanas, hasta una fecha o sin fin), igual que al crear. Google Calendar no permite convertir una cita suelta en repetida, así que la app crea la serie nueva (con la misma área y actividad personal) y borra la cita original. No requiere cambios en el Apps Script. También se ajusta el ancho de los campos de día y hora en iPhone.

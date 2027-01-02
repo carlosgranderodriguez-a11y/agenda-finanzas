@@ -192,6 +192,8 @@ label.f{font-weight:600;letter-spacing:.06em}
 .badge,.dp{font-weight:600}
 .stat span:last-child{font-size:21px;font-weight:700}
 .hero .mini span:last-child{font-family:var(--display);font-size:21px;font-weight:700}
+label.f{min-width:0}
+input[type=date].in,input[type=time].in{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;line-height:46px}
 </style>
 </head>
 <body>
@@ -206,7 +208,7 @@ label.f{font-weight:600;letter-spacing:.06em}
 /* =========================================================
    AGENDA · FINANZAS — Carlos Grande
    ========================================================= */
-const VERSION = 'v106';
+const VERSION = 'v107';
 const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbyZM7ZBlN7ibU6Z72bBFwcFIzRF5v0oBH6jaqyvqRREasCss710YgSD7P4zWucRdVi8TQ/exec';
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -857,6 +859,7 @@ function sheetDetalle(id, start) {
 }
 function sheetEditar(id, start) {
   const e = findEvent(id, start); if (!e) return;
+  S._edit = { cat: e.cat || '', act: actDe(e) || '', ev: e };
   openSheet(`<form class="stack" onsubmit="guardarEdicion(event,'${esc(e.id)}','${esc(e.calId)}')">
     <h1 style="font-size:30px">Editar evento</h1>
     <label class="f">Título<input class="in" name="title" required value="${esc(e.title)}"></label>
@@ -866,6 +869,10 @@ function sheetEditar(id, start) {
       <label class="f">Termina<input class="in" type="time" name="end" value="${hm(e.end)}" required></label>
     </div>
     <label class="f">Lugar<input class="in" name="location" value="${esc(e.location || '')}" placeholder="Opcional"></label>
+    <div class="col" style="gap:6px"><span class="eyebrow">Repetir</span>
+      <div class="opt" id="repOpt"><button type="button" class="on" data-v="0" onclick="pickRep(this)">No</button><button type="button" data-v="1" onclick="pickRep(this)">Cada semana</button><button type="button" data-v="2" onclick="pickRep(this)">Cada 2 semanas</button></div>
+      <div class="grid2" id="repHasta" style="display:none;align-items:end"><label class="f">Hasta<input class="in" type="date" name="hasta" value="${addDays(e.start.slice(0, 10), 90)}"></label><label class="row" style="gap:8px;font-size:13px;height:46px"><input type="checkbox" name="sinfin" style="width:20px;height:20px;accent-color:var(--dark)" onchange="this.form.hasta.disabled=this.checked"> Sin fecha de fin</label></div>
+    </div>
     <button class="btn dark" type="submit">Guardar cambios</button>
   </form>`);
 }
@@ -874,11 +881,37 @@ async function guardarEdicion(ev, id, calId) {
   const f = ev.target, btn = f.querySelector('button[type=submit]');
   const date = f.date.value;
   if (f.end.value <= f.start.value) { toast('La hora de fin debe ser posterior'); return; }
+  const cada = +((document.querySelector('#repOpt button.on') || {}).dataset || {}).v || 0;
+  if (cada) { await convertirEnSerie(f, btn, id, calId, cada); return; }
   btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
   try {
     await api('updateEvent', { data: { id, calId, title: f.title.value.trim(), start: date + 'T' + f.start.value, end: date + 'T' + f.end.value, location: f.location.value.trim() } });
     closeSheet(); toast('Evento actualizado'); S.day = date; markStale(); loadWeek(mondayOf(date), true);
   } catch (e) { toast(e.message); btn.disabled = false; btn.textContent = 'Guardar cambios'; }
+}
+// Google no deja convertir una cita suelta en repetida: se crea la serie nueva y se borra la cita original
+async function convertirEnSerie(f, btn, id, calId, cada) {
+  const date = f.date.value, ed = S._edit || {}, title = f.title.value.trim();
+  const repetir = { cada, hasta: f.sinfin.checked ? '' : f.hasta.value };
+  if (repetir.hasta && repetir.hasta < date) { toast('La fecha «hasta» es anterior al evento'); return; }
+  if (S.offline || !navigator.onLine) { toast('Necesitas conexión para hacerlo repetido'); return; }
+  if (ed.ev && S.fin && ingresoDeEvento(ed.ev) && !await ask('Esta cita tiene un cobro apuntado. Al hacerla repetida el cobro se conserva, pero deja de estar enlazado a la cita. ¿Seguir?', 'Sí, seguir')) return;
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  let r;
+  try {
+    const data = { title, cat: ed.cat, start: date + 'T' + f.start.value, end: date + 'T' + f.end.value, location: f.location.value.trim(), repetir, rid: uid() }; if (ed.act) data.act = ed.act;
+    r = await api('createEvent', { data });
+    if (!r || !r.id || String(r.id).indexOf('tmp') === 0) throw new Error('no se pudo crear la serie');
+    if (S.fin) {
+      const M = evAreaMap(), up = {}; if (ed.cat) { M[r.id] = ed.cat; up.eventos_area = JSON.stringify(M); }
+      if (ed.act) { const A = Object.assign({}, actCfg().m); A[r.id] = ed.act; up.eventos_act = JSON.stringify(A); }
+      if (Object.keys(up).length) { S.fin.config = Object.assign(S.fin.config || {}, up); LS.set('af_fin_cache', S.fin); api('saveConfig', { data: up }).catch(() => {}); }
+    }
+  } catch (e) { toast('No se pudo hacer repetido: ' + e.message); btn.disabled = false; btn.textContent = 'Guardar cambios'; return; }
+  let aviso = 'Ahora se repite cada ' + (cada === 1 ? 'semana' : cada + ' semanas') + (repetir.hasta ? ' hasta el ' + fmtLong(repetir.hasta) : '');
+  try { await api('deleteEvent', { data: { id, calId } }); }
+  catch (e) { aviso = 'Serie creada, pero no pude borrar la cita original: bórrala a mano'; }
+  closeSheet(); toast(aviso); S.day = date; S.monthEv = {}; S.bonoRange = ''; markStale(); S._manualRefresh = true; loadWeek(mondayOf(date), true);
 }
 function kwSugerida(t) {
   const stop = ['entrenamiento', 'entreno', 'entrenar', 'sesion', 'sesión', 'clase', 'de', 'del', 'con', 'la', 'el', 'los', 'las', 'y', 'a', 'en', 'para', 'personal', 'online', '·', '-'];
